@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { useToast } from "@/components/ui/toast";
 import { CourseFileField, type CourseFileAccept, type UploadedFile } from "@/components/admin/course-file-field";
 import { VoiceRecorder } from "@/components/messages/voice-recorder";
@@ -53,6 +53,7 @@ import {
   reviewEdmReportAction,
   createInternshipAction,
 } from "@/lib/admin/actions";
+import { approveInviteAction, generateInviteAction, rejectInviteAction, revokeInviteAction } from "@/lib/invites/actions";
 import type { ActionResult } from "@/lib/validation/auth";
 import { cn } from "@/lib/utils";
 
@@ -1325,10 +1326,12 @@ export function CreateAccessForm({
   const [link, setLink] = useState<string | null>(null);
   const [createdFor, setCreatedFor] = useState("");
   const [kind, setKind] = useState("student");
+  const formRef = useRef<HTMLFormElement>(null);
   const isStudent = kind === "student";
 
   return (
     <form
+      ref={formRef}
       className="grid gap-3"
       onSubmit={(e) => {
         e.preventDefault();
@@ -1347,7 +1350,7 @@ export function CreateAccessForm({
             setCreatedFor(email);
             setLink(r.data?.link ?? null);
             toast({ title: "Accès créé", description: "Transmettez le lien de première connexion à la personne.", tone: "success" });
-            e.currentTarget.reset();
+            formRef.current?.reset();
             setKind("student");
             router.refresh();
           } else {
@@ -1429,10 +1432,12 @@ export function RecordPaymentForm({ targets }: { targets: PaymentTarget[] }) {
   const toast = useToast();
   const [pending, start] = useTransition();
   const [applicationId, setApplicationId] = useState("");
+  const formRef = useRef<HTMLFormElement>(null);
   const schedules = targets.find((t) => t.applicationId === applicationId)?.schedules ?? [];
 
   return (
     <form
+      ref={formRef}
       className="grid gap-3"
       onSubmit={(e) => {
         e.preventDefault();
@@ -1447,7 +1452,7 @@ export function RecordPaymentForm({ targets }: { targets: PaymentTarget[] }) {
           });
           if (r.ok) {
             toast({ title: "Paiement enregistré", description: `Reçu ${r.data?.receiptNumber ?? ""} émis — l'étudiant est notifié.`, tone: "success" });
-            e.currentTarget.reset();
+            formRef.current?.reset();
             setApplicationId("");
             router.refresh();
           } else {
@@ -1813,5 +1818,170 @@ export function InternshipForm({ students, departments, edmPlace }: { students: 
         {pending ? "…" : "Créer et attribuer le stage"}
       </button>
     </form>
+  );
+}
+
+// ───────────────────────── Liens d'inscription sur invitation ─────────────────────────
+
+/** Bouton « Copier » discret : presse-papiers quand disponible, sélection du texte sinon. */
+export function CopyButton({ text }: { text: string }) {
+  const [copied, setCopied] = useState(false);
+  return (
+    <button
+      type="button"
+      className="min-h-9 shrink-0 rounded-lg border border-or/40 px-3 text-xs font-medium text-or-light transition-colors hover:bg-or/10"
+      onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(text);
+          setCopied(true);
+          setTimeout(() => setCopied(false), 2000);
+        } catch {
+          // Presse-papiers indisponible : le texte à côté reste sélectionnable à la main.
+        }
+      }}
+    >
+      {copied ? "Copié !" : "Copier"}
+    </button>
+  );
+}
+
+/** Génère un lien d'inscription à usage unique pour un profil précis (étudiant, formateur ou rôle d'équipe). */
+export function InviteGenerator({
+  classes,
+  staffRoles,
+}: {
+  classes: { formationId: string; levelId: string | null; label: string }[];
+  staffRoles: Option[];
+}) {
+  const router = useRouter();
+  const toast = useToast();
+  const [pending, start] = useTransition();
+  const [created, setCreated] = useState<{ link: string; label: string } | null>(null);
+  const [kind, setKind] = useState("student");
+  const formRef = useRef<HTMLFormElement>(null);
+  const needsClass = kind === "student" || kind === "trainer";
+
+  return (
+    <form
+      ref={formRef}
+      className="grid gap-3"
+      onSubmit={(e) => {
+        e.preventDefault();
+        const fd = new FormData(e.currentTarget);
+        const [formationId, levelId] = String(fd.get("class") ?? "|").split("|");
+        start(async () => {
+          try {
+            const r = await generateInviteAction({
+              kind,
+              formationId: needsClass ? formationId : "",
+              levelId: needsClass ? levelId : "",
+              feesWaived: String(fd.get("fees") ?? "waived") === "waived",
+              validityDays: String(fd.get("days") ?? "30"),
+            });
+            if (r.ok && r.data) {
+              setCreated(r.data);
+              toast({ title: "Lien généré", description: "Copiez-le et transmettez-le à la personne.", tone: "success" });
+              formRef.current?.reset();
+              setKind("student");
+              router.refresh();
+            } else if (!r.ok) {
+              toast({ title: "Échec", description: r.error, tone: "error" });
+            }
+          } catch {
+            // Le lien est probablement créé : on recharge pour afficher la liste à jour plutôt que l'écran d'erreur.
+            router.refresh();
+            toast({ title: "Lien généré", description: "Vérifiez la liste « Liens actifs » ci-dessous.", tone: "info" });
+          }
+        });
+      }}
+    >
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <select name="kind" required className={selectClass} aria-label="Profil du lien" value={kind} onChange={(e) => setKind(e.target.value)}>
+          <option value="student">Étudiant</option>
+          <option value="trainer">Formateur</option>
+          {staffRoles.map((r) => (
+            <option key={r.value} value={r.value}>
+              {r.label}
+            </option>
+          ))}
+        </select>
+        {needsClass && (
+          <select name="class" required className={selectClass} aria-label="Classe" defaultValue="">
+            <option value="" disabled>
+              {kind === "student" ? "Formation · niveau d'entrée…" : "Classe du formateur…"}
+            </option>
+            {classes.map((c) => (
+              <option key={`${c.formationId}|${c.levelId ?? ""}`} value={`${c.formationId}|${c.levelId ?? ""}`}>
+                {c.label}
+              </option>
+            ))}
+          </select>
+        )}
+        {kind === "student" && (
+          <select name="fees" className={selectClass} aria-label="Frais de formation" defaultValue="waived">
+            <option value="waived">Accès offert (admis et réglé)</option>
+            <option value="due">Frais à régler après validation</option>
+          </select>
+        )}
+        <select name="days" className={selectClass} aria-label="Validité du lien" defaultValue="30">
+          <option value="7">Valable 7 jours</option>
+          <option value="30">Valable 30 jours</option>
+          <option value="90">Valable 90 jours</option>
+        </select>
+      </div>
+      <div className="flex flex-wrap items-center gap-3">
+        <button type="submit" disabled={pending} className={btnClass}>
+          {pending ? "…" : "Générer le lien"}
+        </button>
+        <span className="text-xs text-blanc/45">
+          Usage unique : le lien devient inactif dès que la personne envoie son inscription, qui arrive ensuite ici pour validation.
+        </span>
+      </div>
+      {created && (
+        <div className="rounded-xl border border-or/30 bg-or/5 p-4">
+          <p className="text-sm font-medium text-or-light">Lien « {created.label} » généré</p>
+          <p className="mt-1 text-xs text-blanc/60">À transmettre à la personne — il n&apos;est affiché qu&apos;une seule fois :</p>
+          <div className="mt-2 flex items-start gap-2">
+            <p className="flex-1 rounded-lg border border-line bg-noir-soft p-2 font-mono text-xs break-all text-blanc/80 select-all">{created.link}</p>
+            <CopyButton text={created.link} />
+          </div>
+        </div>
+      )}
+    </form>
+  );
+}
+
+/** Décision sur une demande d'accès déposée via un lien d'invitation. */
+export function InviteDecisionButtons({ inviteId }: { inviteId: string }) {
+  const { pending, run } = useRun();
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <button type="button" disabled={pending} onClick={() => run(approveInviteAction({ inviteId }), "Accès validé — la personne peut se connecter.")} className={btnClass}>
+        Valider
+      </button>
+      <button
+        type="button"
+        disabled={pending}
+        onClick={() => run(rejectInviteAction({ inviteId }), "Demande refusée — le compte créé a été supprimé.")}
+        className="min-h-11 rounded-xl border border-danger/40 px-4 text-sm font-medium text-danger-light transition-colors hover:bg-danger/10 disabled:opacity-50"
+      >
+        Refuser
+      </button>
+    </div>
+  );
+}
+
+/** Révoque un lien qui n'a pas encore servi. */
+export function InviteRevokeButton({ inviteId }: { inviteId: string }) {
+  const { pending, run } = useRun();
+  return (
+    <button
+      type="button"
+      disabled={pending}
+      onClick={() => run(revokeInviteAction({ inviteId }), "Lien révoqué.")}
+      className="min-h-11 rounded-xl border border-danger/40 px-4 text-sm font-medium text-danger-light transition-colors hover:bg-danger/10 disabled:opacity-50"
+    >
+      Révoquer
+    </button>
   );
 }

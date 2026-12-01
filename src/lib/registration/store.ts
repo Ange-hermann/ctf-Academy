@@ -5,7 +5,7 @@ import type { FormationSlug } from "@/content/formations";
 import { getDemoApplication } from "@/lib/auth/demo";
 import { getDb } from "@/lib/db";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
-import { createSupabaseAdminClient } from "@/lib/supabase/server";
+import { createSupabaseAdminClient, createSupabaseServerClient } from "@/lib/supabase/server";
 import type { AdmissionStatus, PaymentStatus, RegistrationStatus } from "@/lib/supabase/types";
 
 /**
@@ -43,25 +43,47 @@ export type ActiveApplication = {
   admissionStatus: AdmissionStatus;
 };
 
-/** Dossier en cours pour ce navigateur (vérifié par jeton), ou null. */
+/** Dossier en cours pour ce navigateur (vérifié par jeton), ou le dernier dossier à traiter du compte connecté. */
 export async function getActiveApplication(): Promise<ActiveApplication | null> {
   const raw = (await cookies()).get(APPLICATION_COOKIE)?.value;
 
   const db = getDb();
   if (db) {
-    if (!raw) return null;
-    const [id, token] = raw.split(".");
-    if (!id || !token) return null;
     try {
-      const stored = await db.application_access_tokens.findUnique({ where: { application_id: id } });
-      if (!stored) return null;
-      const a = Buffer.from(stored.token_hash, "hex");
-      const b = Buffer.from(hashToken(token), "hex");
-      if (a.length !== b.length || !timingSafeEqual(a, b)) return null;
-      const app = await db.applications.findUnique({
-        where: { id },
-        include: { formations: { select: { slug: true } }, profiles: true },
-      });
+      let app = null;
+      if (raw) {
+        const [id, token] = raw.split(".");
+        if (id && token) {
+          const stored = await db.application_access_tokens.findUnique({ where: { application_id: id } });
+          if (stored) {
+            const a = Buffer.from(stored.token_hash, "hex");
+            const b = Buffer.from(hashToken(token), "hex");
+            if (a.length === b.length && timingSafeEqual(a, b)) {
+              app = await db.applications.findUnique({
+                where: { id },
+                include: { formations: { select: { slug: true } }, profiles: true },
+              });
+            }
+          }
+        }
+      }
+      // Pas de jeton valide : repli sur le compte connecté — le dernier dossier encore à traiter
+      // (inscription inachevée ou paiement dû) lui appartient, la session suffit comme preuve.
+      if (!app && isSupabaseConfigured) {
+        const supabase = await createSupabaseServerClient();
+        const userId = (await supabase.auth.getUser()).data.user?.id;
+        if (userId) {
+          app = await db.applications.findFirst({
+            where: {
+              user_id: userId,
+              admission_status: { not: "rejected" },
+              OR: [{ registration_status: { not: "complete" } }, { payment_status: { in: ["pending", "failed", "partial"] } }],
+            },
+            orderBy: { created_at: "desc" },
+            include: { formations: { select: { slug: true } }, profiles: true },
+          });
+        }
+      }
       if (!app) return null;
       return {
         id: app.id,

@@ -24,31 +24,33 @@ model audit_log_entries {
 
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
 model custom_oauth_providers {
-  id                      String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  provider_type           String
-  identifier              String    @unique
-  name                    String
-  client_id               String
-  client_secret           String
-  acceptable_client_ids   String[]  @default([])
-  scopes                  String[]  @default([])
-  pkce_enabled            Boolean   @default(true)
-  attribute_mapping       Json      @default("{}")
-  authorization_params    Json      @default("{}")
-  enabled                 Boolean   @default(true)
-  email_optional          Boolean   @default(false)
-  issuer                  String?
-  discovery_url           String?
-  skip_nonce_check        Boolean   @default(false)
-  cached_discovery        Json?
-  discovery_cached_at     DateTime? @db.Timestamptz(6)
-  authorization_url       String?
-  token_url               String?
-  userinfo_url            String?
-  jwks_uri                String?
-  created_at              DateTime  @default(now()) @db.Timestamptz(6)
-  updated_at              DateTime  @default(now()) @db.Timestamptz(6)
-  custom_claims_allowlist String[]  @default([])
+  id                        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  provider_type             String
+  identifier                String    @unique
+  name                      String
+  client_id                 String
+  client_secret             String
+  acceptable_client_ids     String[]  @default([])
+  scopes                    String[]  @default([])
+  pkce_enabled              Boolean   @default(true)
+  attribute_mapping         Json      @default("{}")
+  authorization_params      Json      @default("{}")
+  enabled                   Boolean   @default(true)
+  email_optional            Boolean   @default(false)
+  issuer                    String?
+  discovery_url             String?
+  skip_nonce_check          Boolean   @default(false)
+  cached_discovery          Json?
+  discovery_cached_at       DateTime? @db.Timestamptz(6)
+  authorization_url         String?
+  token_url                 String?
+  userinfo_url              String?
+  jwks_uri                  String?
+  created_at                DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at                DateTime  @default(now()) @db.Timestamptz(6)
+  custom_claims_allowlist   String[]  @default([])
+  client_auth_method        String    @default("client_secret")
+  client_assertion_audience String?
 
   @@index([created_at])
   @@index([enabled])
@@ -283,19 +285,21 @@ model oauth_consents {
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model one_time_tokens {
-  id         String              @id @db.Uuid
-  user_id    String              @db.Uuid
-  token_type one_time_token_type
-  token_hash String
-  relates_to String
-  created_at DateTime            @default(now()) @db.Timestamp(6)
-  updated_at DateTime            @default(now()) @db.Timestamp(6)
-  expires_at DateTime?           @db.Timestamptz(6)
-  users      users               @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  id              String              @id @db.Uuid
+  user_id         String              @db.Uuid
+  token_type      one_time_token_type
+  token_hash      String
+  relates_to      String
+  created_at      DateTime            @default(now()) @db.Timestamp(6)
+  updated_at      DateTime            @default(now()) @db.Timestamp(6)
+  expires_at      DateTime?           @db.Timestamptz(6)
+  link_token_hash String?
+  users           users               @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
   @@unique([user_id, token_type])
   @@index([relates_to], map: "one_time_tokens_relates_to_hash_idx", type: Hash)
   @@index([token_hash], map: "one_time_tokens_token_hash_hash_idx", type: Hash)
+  @@index([link_token_hash], map: "one_time_tokens_link_token_hash_hash_idx", type: Hash)
   @@schema("auth")
 }
 
@@ -334,6 +338,7 @@ model saml_providers {
   created_at        DateTime?     @db.Timestamptz(6)
   updated_at        DateTime?     @db.Timestamptz(6)
   name_id_format    String?
+  dedicated_scope   Boolean?
   sso_providers     sso_providers @relation(fields: [sso_provider_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
   @@index([sso_provider_id])
@@ -718,8 +723,8 @@ model calendar_events {
   is_example   Boolean     @default(true)
   level_id     String?     @db.Uuid
   formations   formations? @relation(fields: [formation_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
-  profiles     profiles?   @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
   levels       levels?     @relation(fields: [level_id], references: [id], onUpdate: NoAction)
+  profiles     profiles?   @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
   @@schema("public")
 }
@@ -783,33 +788,34 @@ model faq {
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model formations {
-  id                 String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  slug               String            @unique
-  acronym            String
-  name               String
-  tagline            String
-  description        String
-  duration_label     String
-  levels_count       Int?              @db.SmallInt
-  registration_fee   Int
-  training_fee       Int
-  currency           String            @default("XOF") @db.Char(3)
-  requires_selection Boolean           @default(false)
-  is_example         Boolean           @default(true)
-  sort_order         Int               @default(0) @db.SmallInt
-  created_at         DateTime          @default(now()) @db.Timestamptz(6)
-  updated_at         DateTime          @default(now()) @db.Timestamptz(6)
-  admin_documents    admin_documents[]
-  announcements      announcements[]
-  applications       applications[]
-  calendar_events    calendar_events[]
-  levels             levels[]
-  live_sessions      live_sessions[]
-  modules            modules[]
-  quizzes            quizzes[]
-  sessions           public_sessions[]
+  id                  String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  slug                String                @unique
+  acronym             String
+  name                String
+  tagline             String
+  description         String
+  duration_label      String
+  levels_count        Int?                  @db.SmallInt
+  registration_fee    Int
+  training_fee        Int
+  currency            String                @default("XOF") @db.Char(3)
+  requires_selection  Boolean               @default(false)
+  is_example          Boolean               @default(true)
+  sort_order          Int                   @default(0) @db.SmallInt
+  created_at          DateTime              @default(now()) @db.Timestamptz(6)
+  updated_at          DateTime              @default(now()) @db.Timestamptz(6)
+  access_invites      access_invites[]
+  admin_documents     admin_documents[]
+  announcements       announcements[]
+  applications        applications[]
+  calendar_events     calendar_events[]
+  levels              levels[]
+  live_sessions       live_sessions[]
+  modules             modules[]
+  quizzes             quizzes[]
+  sessions            public_sessions[]
   trainer_assignments trainer_assignments[]
-  validations        validations[]
+  validations         validations[]
 
   @@schema("public")
 }
@@ -1013,20 +1019,21 @@ model lessons {
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model levels {
-  id           String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  formation_id String        @db.Uuid
-  number       Int           @db.SmallInt
-  title        String
-  description  String        @default("")
-  min_score    Int           @default(60) @db.SmallInt
-  formations   formations    @relation(fields: [formation_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
-  modules      modules[]
-  quizzes      quizzes[]
-  validations  validations[]
-  trainer_assignments trainer_assignments[]
-  live_sessions       live_sessions[]
-  calendar_events     calendar_events[]
+  id                  String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  formation_id        String                @db.Uuid
+  number              Int                   @db.SmallInt
+  title               String
+  description         String                @default("")
+  min_score           Int                   @default(60) @db.SmallInt
+  access_invites      access_invites[]
   announcements       announcements[]
+  calendar_events     calendar_events[]
+  formations          formations            @relation(fields: [formation_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  live_sessions       live_sessions[]
+  modules             modules[]
+  quizzes             quizzes[]
+  trainer_assignments trainer_assignments[]
+  validations         validations[]
 
   @@unique([formation_id, number])
   @@schema("public")
@@ -1046,8 +1053,8 @@ model live_sessions {
   is_example       Boolean    @default(true)
   level_id         String?    @db.Uuid
   formations       formations @relation(fields: [formation_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
-  modules          modules?   @relation(fields: [module_id], references: [id], onUpdate: NoAction)
   levels           levels?    @relation(fields: [level_id], references: [id], onUpdate: NoAction)
+  modules          modules?   @relation(fields: [module_id], references: [id], onUpdate: NoAction)
 
   @@index([formation_id, starts_at], map: "live_sessions_formation_idx")
   @@schema("public")
@@ -1318,9 +1325,13 @@ model profiles {
   avatar_url                                           String?
   timezone                                             String                     @default("Africa/Abidjan")
   lite_mode                                            Boolean                    @default(false)
+  access_invites_access_invites_created_byToprofiles   access_invites[]           @relation("access_invites_created_byToprofiles")
+  access_invites_access_invites_decided_byToprofiles   access_invites[]           @relation("access_invites_decided_byToprofiles")
+  access_invites_access_invites_user_idToprofiles      access_invites[]           @relation("access_invites_user_idToprofiles")
   announcement_reads                                   announcement_reads[]
   applications                                         applications[]
   calendar_events                                      calendar_events[]
+  edm_weekly_reports                                   edm_weekly_reports[]
   grades                                               grades[]
   internship_reports                                   internship_reports[]
   internships_internships_supervisor_idToprofiles      internships[]              @relation("internships_supervisor_idToprofiles")
@@ -1328,7 +1339,6 @@ model profiles {
   leadership_works                                     leadership_works[]
   lesson_progress                                      lesson_progress[]
   lesson_questions                                     lesson_questions[]
-  edm_weekly_reports                                   edm_weekly_reports[]
   mentoring_exercises                                  mentoring_exercises[]
   message_threads_message_threads_staff_idToprofiles   message_threads[]          @relation("message_threads_staff_idToprofiles")
   message_threads_message_threads_student_idToprofiles message_threads[]          @relation("message_threads_student_idToprofiles")
@@ -1339,6 +1349,7 @@ model profiles {
   payment_schedules                                    payment_schedules[]
   payments                                             payments[]
   users                                                users                      @relation(fields: [id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  push_subscriptions                                   push_subscriptions[]
   quiz_attempts                                        quiz_attempts[]
   receipts                                             receipts[]
   reminder_dispatches                                  reminder_dispatches[]
@@ -1350,10 +1361,9 @@ model profiles {
   support_tickets                                      support_tickets[]
   theses_theses_supervisor_idToprofiles                theses[]                   @relation("theses_supervisor_idToprofiles")
   theses_theses_user_idToprofiles                      theses?                    @relation("theses_user_idToprofiles")
-  trainer_assignments                                  trainer_assignments[]
   thesis_comments                                      thesis_comments[]
-  push_subscriptions                                   push_subscriptions[]
   thesis_versions                                      thesis_versions[]
+  trainer_assignments                                  trainer_assignments?
   validations                                          validations[]
 
   @@schema("public")
@@ -1665,8 +1675,8 @@ model trainer_assignments {
   id           String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   trainer_id   String     @unique @db.Uuid
   formation_id String     @db.Uuid
-  level_id     String?    @db.Uuid
   created_at   DateTime   @default(now()) @db.Timestamptz(6)
+  level_id     String?    @db.Uuid
   formations   formations @relation(fields: [formation_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
   levels       levels?    @relation(fields: [level_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
   profiles     profiles   @relation(fields: [trainer_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
@@ -1706,6 +1716,36 @@ model validations {
   profiles           profiles        @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
   @@index([user_id], map: "validations_user_idx")
+  @@schema("public")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model access_invites {
+  id                                           String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  token_hash                                   String        @unique
+  kind                                         app_role
+  formation_id                                 String?       @db.Uuid
+  level_id                                     String?       @db.Uuid
+  fees_waived                                  Boolean       @default(true)
+  status                                       invite_status @default(open)
+  applicant_name                               String        @default("")
+  applicant_email                              String        @default("")
+  created_by                                   String        @db.Uuid
+  created_at                                   DateTime      @default(now()) @db.Timestamptz(6)
+  expires_at                                   DateTime?     @db.Timestamptz(6)
+  user_id                                      String?       @db.Uuid
+  registered_at                                DateTime?     @db.Timestamptz(6)
+  decided_by                                   String?       @db.Uuid
+  decided_at                                   DateTime?     @db.Timestamptz(6)
+  profiles_access_invites_created_byToprofiles profiles      @relation("access_invites_created_byToprofiles", fields: [created_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  profiles_access_invites_decided_byToprofiles profiles?     @relation("access_invites_decided_byToprofiles", fields: [decided_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  formations                                   formations?   @relation(fields: [formation_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  levels                                       levels?       @relation(fields: [level_id], references: [id], onUpdate: NoAction)
+  profiles_access_invites_user_idToprofiles    profiles?     @relation("access_invites_user_idToprofiles", fields: [user_id], references: [id], onUpdate: NoAction)
+
+  @@index([status, created_at(sort: Desc)], map: "access_invites_status_idx")
   @@schema("public")
 }
 
@@ -2093,5 +2133,15 @@ model events {
   created_at   DateTime  @default(now()) @db.Timestamptz(6)
 
   @@index([starts_at], map: "events_starts_idx")
+  @@schema("public")
+}
+
+enum invite_status {
+  open
+  pending
+  approved
+  rejected
+  revoked
+
   @@schema("public")
 }

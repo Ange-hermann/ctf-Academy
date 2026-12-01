@@ -90,6 +90,9 @@ const statusTones: Record<string, BadgeTone> = {
   refused: "danger",
   active: "success",
   completed: "neutral",
+  approved: "success",
+  revoked: "neutral",
+  expired: "neutral",
   waitlisted: "gold",
   in_review: "gold",
   in_progress: "gold",
@@ -127,6 +130,9 @@ const statusLabels: Record<string, string> = {
   refused: "Refusée",
   active: "Active",
   completed: "Clôturée",
+  approved: "Approuvée",
+  revoked: "Révoqué",
+  expired: "Expiré",
 };
 
 /** Étiquette de statut harmonisée (libellé FR + teinte) pour toutes les tables admin. */

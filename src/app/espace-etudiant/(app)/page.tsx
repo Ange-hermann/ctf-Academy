@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { GoldParticles } from "@/components/effects/gold-particles";
+import { PushOptInPrompt } from "@/components/notifications/push-opt-in-prompt";
 import { CompassMini } from "@/components/student/compass/compass-mini";
 import { AnnouncementsMini } from "@/components/student/dashboard/announcements-mini";
 import { JourneyStrip } from "@/components/student/dashboard/journey-strip";
@@ -74,6 +75,9 @@ export default async function StudentDashboardPage() {
             levelTitle={learning.currentLevel?.title ?? null}
             reference={ctx.enrollment.reference}
           />
+        </div>
+        <div className="lg:col-span-12">
+          <PushOptInPrompt />
         </div>
         <div className="cascade lg:col-span-5" style={{ "--i": 1 } as React.CSSProperties}>
           <ProgressCard stats={data.stats} levelWord={isDeacon ? "Étapes" : "Niveaux"} />

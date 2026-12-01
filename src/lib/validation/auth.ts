@@ -46,6 +46,12 @@ export const accountSchema = z.object({
 
 export const signUpSchema = accountSchema.extend({ website: honeypot });
 
+/** Inscription via un lien d'invitation (/rejoindre/[token]) : mêmes champs que le compte + jeton. */
+export const inviteRegisterSchema = accountSchema.extend({
+  token: z.string().min(20).max(120),
+  website: honeypot,
+});
+
 export const signInSchema = z.object({
   email: emailField,
   password: z.string().min(1, "Indiquez votre mot de passe."),
@@ -61,6 +67,7 @@ export const resetPasswordSchema = z
   .refine((v) => v.password === v.confirm, { message: "Les mots de passe ne correspondent pas.", path: ["confirm"] });
 
 export type SignUpInput = z.input<typeof signUpSchema>;
+export type InviteRegisterInput = z.input<typeof inviteRegisterSchema>;
 export type SignInInput = z.input<typeof signInSchema>;
 
 /** Résultat standard d'une action serveur. */

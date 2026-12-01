@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowRight, FileSearch, LogOut, MessageCircle } from "lucide-react";
+import { ArrowRight, FileSearch, Hourglass, LogOut, MessageCircle } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { ApplicationStatus } from "@/components/sections/application-status";
 import { Button } from "@/components/ui/button";
@@ -8,6 +8,7 @@ import { routes } from "@/config/navigation";
 import { studentRoutes } from "@/config/student-nav";
 import { churchVision } from "@/content/identity";
 import { signOutAction } from "@/lib/auth/actions";
+import { getPendingInviteLabel } from "@/lib/invites/queries";
 import { getSiteSettings } from "@/lib/site-settings";
 import { getStudentContext, hasStaffRole } from "@/lib/student/session";
 import { whatsappLink } from "@/lib/whatsapp";
@@ -22,7 +23,7 @@ export default async function StudentApplicationPage() {
   if (!ctx) redirect(`${routes.login}?next=${encodeURIComponent(studentRoutes.application)}`);
   // Un compte d'encadrement sans admission active appartient à l'administration, pas au suivi de dossier.
   if (!ctx.enrollment && hasStaffRole(ctx)) redirect(routes.admin);
-  const settings = await getSiteSettings();
+  const [settings, pendingInvite] = await Promise.all([getSiteSettings(), ctx.enrollment ? Promise.resolve(null) : getPendingInviteLabel(ctx.userId)]);
 
   return (
     <div className="min-h-dvh bg-aura">
@@ -59,15 +60,28 @@ export default async function StudentApplicationPage() {
           </Button>
         )}
 
-        {ctx.applications.length === 0 ? (
-          <div className="rounded-3xl border border-dashed border-line p-8 text-center">
-            <FileSearch aria-hidden className="mx-auto size-10 text-or" />
-            <h2 className="mt-4 font-sans text-lg font-semibold text-blanc">Aucune candidature pour le moment</h2>
-            <p className="mt-2 text-blanc/65">Choisissez une formation pour démarrer votre inscription.</p>
-            <Button asChild className="mt-6">
-              <Link href={routes.register}>Commencer mon inscription</Link>
-            </Button>
+        {pendingInvite && (
+          <div className="rounded-3xl border border-or/30 bg-or/5 p-6 sm:p-7">
+            <Hourglass aria-hidden className="size-8 text-or" />
+            <h2 className="mt-4 font-sans text-lg font-semibold text-blanc">Votre inscription est en cours de validation</h2>
+            <p className="mt-2 text-blanc/70">
+              Accès « {pendingInvite} » — l&apos;équipe examine votre demande. Vous recevrez une notification dès que votre accès sera
+              ouvert ; vous pourrez alors vous connecter normalement.
+            </p>
           </div>
+        )}
+
+        {ctx.applications.length === 0 ? (
+          !pendingInvite && (
+            <div className="rounded-3xl border border-dashed border-line p-8 text-center">
+              <FileSearch aria-hidden className="mx-auto size-10 text-or" />
+              <h2 className="mt-4 font-sans text-lg font-semibold text-blanc">Aucune candidature pour le moment</h2>
+              <p className="mt-2 text-blanc/65">Choisissez une formation pour démarrer votre inscription.</p>
+              <Button asChild className="mt-6">
+                <Link href={routes.register}>Commencer mon inscription</Link>
+              </Button>
+            </div>
+          )
         ) : (
           ctx.applications.map((a) => (
             <article key={a.id} className="space-y-5 rounded-3xl border border-line bg-gradient-card p-5 sm:p-7">

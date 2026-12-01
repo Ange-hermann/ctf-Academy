@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { AdminIntro, AdminTable, StatCard, StatusBadge } from "@/components/admin/ui";
+import { PushOptInPrompt } from "@/components/notifications/push-opt-in-prompt";
 import { TrainerOverview } from "@/components/admin/trainer-overview";
 import { adminRoutes } from "@/config/admin-nav";
 import { hasAdminRole, requireStaff } from "@/lib/admin/session";
@@ -42,6 +43,9 @@ export default async function AdminDashboardPage() {
           title={`Bonjour${ctx.firstName ? ` ${ctx.firstName}` : ""}`}
           subtitle="Votre espace pastoral : étudiants EDM et Diacres, cours, évaluations et parcours des diacres."
         />
+        <div className="mb-8">
+          <PushOptInPrompt audience="staff" />
+        </div>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
           <StatCard label="Étudiants" value={students} detail={`${pedagogyRows.map((f) => f.slug.toUpperCase()).join(" + ") || "EDM + Diacres"}`} href={adminRoutes.classroom} />
           <StatCard label="Copies à corriger" value={copies} detail="en attente de correction" href={adminRoutes.corrections} />
@@ -111,6 +115,9 @@ export default async function AdminDashboardPage() {
           title={`Bonjour${ctx.firstName ? ` ${ctx.firstName}` : ""}`}
           subtitle="Votre espace pédagogique : programmes, calendrier et progression des étudiants."
         />
+        <div className="mb-8">
+          <PushOptInPrompt audience="staff" />
+        </div>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <StatCard label="Formations" value={pedagogyRows.length} detail={`${pedagogyRows.reduce((s, f) => s + f.modules, 0)} modules · ${pedagogyRows.reduce((s, f) => s + f.lessons, 0)} leçons`} href={adminRoutes.pedagogy} />
           <StatCard label="Étudiants admis" value={students} detail="toutes formations" href={adminRoutes.classroom} />
@@ -181,6 +188,10 @@ export default async function AdminDashboardPage() {
       ) : (
         <AdminIntro title="Supervision" subtitle="Vue d'ensemble de la plateforme. Chaque section dépend du profil attribué à votre compte." />
       )}
+
+      <div className="mb-8">
+        <PushOptInPrompt audience="staff" />
+      </div>
 
       {isTrainer && (
         <div className={hasGlobalCards ? "mb-10" : undefined}>
