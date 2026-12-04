@@ -1,19 +1,31 @@
 import Link from "next/link";
 import { AdminIntro, AdminSection, AdminTable, StatusBadge } from "@/components/admin/ui";
-import { AssessmentForm, DeleteAssessmentButton, LessonForm, ResourceForm } from "@/components/admin/controls";
+import {
+  AssessmentForm,
+  DeleteAssessmentButton,
+  DeleteLessonButton,
+  DeleteResourceButton,
+  LessonForm,
+  ResourceForm,
+} from "@/components/admin/controls";
+import { ExampleBadge } from "@/components/ui/badge";
 import { adminRoutes } from "@/config/admin-nav";
 import { requireAdminRoles } from "@/lib/admin/session";
-import { getClassAssessments, getClassFormations, getClassModules, getClassRoster } from "@/lib/admin/queries";
+import { getClassAssessments, getClassContent, getClassFormations, getClassModules, getClassRoster } from "@/lib/admin/queries";
 
 const kindLabels: Record<string, string> = { quiz: "Quiz", exercise: "Devoir", exam: "Examen" };
+const lessonKindLabels: Record<string, string> = { video: "Vidéo", audio: "Audio", pdf: "PDF", text: "Texte", live: "Direct" };
+const resourceKindLabels: Record<string, string> = { pdf: "PDF", link: "Lien", document: "Document", audio: "Audio", video: "Vidéo" };
+const sizeLabel = (b: number | null) => (b == null ? "—" : b > 1_000_000 ? `${(b / 1_000_000).toFixed(1)} Mo` : `${Math.max(1, Math.round(b / 1000))} Ko`);
 
 export default async function MaClassePage() {
   const ctx = await requireAdminRoles(["admin", "pedagogy", "trainer", "pastor"], adminRoutes.classroom);
-  const [roster, assessments, modules, formations] = await Promise.all([
+  const [roster, assessments, modules, formations, content] = await Promise.all([
     getClassRoster(ctx),
     getClassAssessments(ctx),
     getClassModules(ctx),
     getClassFormations(ctx),
+    getClassContent(ctx),
   ]);
 
   return (
@@ -99,6 +111,67 @@ export default async function MaClassePage() {
 
           <AdminSection title="Créer une évaluation">
             <AssessmentForm formations={formations} modules={modules} />
+          </AdminSection>
+
+          <AdminSection title={`Leçons publiées (${content.lessons.length})`}>
+            {content.lessons.length ? (
+              <AdminTable head={["Leçon", "Format", "Module", "Fichiers", ""]}>
+                {content.lessons.map((l) => (
+                  <tr key={l.id}>
+                    <td className="px-2 py-3">
+                      <p className="font-medium text-blanc">
+                        {l.title} {l.isExample && <ExampleBadge className="ml-1" />}
+                      </p>
+                      <p className="text-xs text-blanc/50">
+                        {l.formationSlug.toUpperCase()}
+                        {l.levelLabel && <span> · {l.levelLabel}</span>}
+                      </p>
+                    </td>
+                    <td className="px-2 py-3 text-blanc/70">{lessonKindLabels[l.kind] ?? l.kind}</td>
+                    <td className="px-2 py-3 text-blanc/70">{l.moduleTitle}</td>
+                    <td className="px-2 py-3 text-blanc/70">{l.filesCount || "—"}</td>
+                    <td className="px-2 py-3">
+                      {l.linkedQuestions === 0 ? (
+                        <DeleteLessonButton lessonId={l.id} title={l.title} />
+                      ) : (
+                        <span className="text-xs text-blanc/40" title="Des questions d'évaluation renvoient vers cette leçon">
+                          Liée à une évaluation
+                        </span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </AdminTable>
+            ) : (
+              <p className="text-sm text-blanc/50">Aucune leçon publiée. Utilisez le formulaire ci-dessous.</p>
+            )}
+          </AdminSection>
+
+          <AdminSection title={`Fichiers et liens envoyés (${content.resources.length})`}>
+            {content.resources.length ? (
+              <AdminTable head={["Ressource", "Type", "Module", "Leçon", "Taille", ""]}>
+                {content.resources.map((r) => (
+                  <tr key={r.id}>
+                    <td className="px-2 py-3">
+                      <p className="font-medium text-blanc">{r.title}</p>
+                      <p className="text-xs text-blanc/50">
+                        {r.formationSlug.toUpperCase()}
+                        {r.levelLabel && <span> · {r.levelLabel}</span>}
+                      </p>
+                    </td>
+                    <td className="px-2 py-3 text-blanc/70">{resourceKindLabels[r.kind] ?? r.kind}</td>
+                    <td className="px-2 py-3 text-blanc/70">{r.moduleTitle}</td>
+                    <td className="px-2 py-3 text-blanc/70">{r.lessonTitle ?? "—"}</td>
+                    <td className="px-2 py-3 text-blanc/70">{r.hasFile ? sizeLabel(r.sizeBytes) : "Lien"}</td>
+                    <td className="px-2 py-3">
+                      <DeleteResourceButton resourceId={r.id} title={r.title} />
+                    </td>
+                  </tr>
+                ))}
+              </AdminTable>
+            ) : (
+              <p className="text-sm text-blanc/50">Aucun fichier ni lien envoyé. Utilisez le formulaire ci-dessous.</p>
+            )}
           </AdminSection>
 
           <div className="grid gap-6 lg:grid-cols-2">

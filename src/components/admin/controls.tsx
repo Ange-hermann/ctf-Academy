@@ -24,6 +24,8 @@ import {
   deleteAssessmentAction,
   createResourceAction,
   createLessonAction,
+  deleteLessonAction,
+  deleteResourceAction,
   removeClassStudentAction,
   sendClassMessageAction,
   requestClassVoiceUploadAction,
@@ -598,6 +600,39 @@ export function DeleteAssessmentButton({ quizId, title }: { quizId: string; titl
       title={`Supprimer « ${title} »`}
       onClick={() => run(deleteAssessmentAction({ quizId }), "Évaluation supprimée.")}
       className="min-h-9 rounded-lg border border-danger/40 px-3 text-xs text-danger-light transition-colors hover:bg-danger/10 disabled:opacity-50"
+    >
+      Supprimer
+    </button>
+  );
+}
+
+const deleteBtnClass =
+  "min-h-9 rounded-lg border border-danger/40 px-3 text-xs text-danger-light transition-colors hover:bg-danger/10 disabled:opacity-50";
+
+export function DeleteLessonButton({ lessonId, title }: { lessonId: string; title: string }) {
+  const { pending, run } = useRun();
+  return (
+    <button
+      type="button"
+      disabled={pending}
+      title={`Supprimer la leçon « ${title} » et ses fichiers`}
+      onClick={() => run(deleteLessonAction({ lessonId }), "Leçon supprimée.")}
+      className={deleteBtnClass}
+    >
+      Supprimer
+    </button>
+  );
+}
+
+export function DeleteResourceButton({ resourceId, title }: { resourceId: string; title: string }) {
+  const { pending, run } = useRun();
+  return (
+    <button
+      type="button"
+      disabled={pending}
+      title={`Supprimer « ${title} »`}
+      onClick={() => run(deleteResourceAction({ resourceId }), "Ressource supprimée.")}
+      className={deleteBtnClass}
     >
       Supprimer
     </button>

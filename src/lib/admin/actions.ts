@@ -1135,6 +1135,62 @@ export async function createLessonAction(input: unknown): Promise<ActionResult> 
   return { ok: true };
 }
 
+/** Supprime une leçon de la classe — refusée si des questions d'évaluation y sont rattachées. */
+export async function deleteLessonAction(input: unknown): Promise<ActionResult> {
+  const parsed = z.object({ lessonId: uuid }).safeParse(input);
+  if (!parsed.success) return { ok: false, error: "Requête invalide." };
+  const g = await guard(KINDS_ROLES, CLASS_PATH);
+  if (!g.ok) return { ok: false, error: g.error };
+  const { ctx, db } = g;
+  const { lessonId } = parsed.data;
+
+  const lesson = await db.lessons.findUnique({
+    where: { id: lessonId },
+    select: {
+      title: true,
+      modules: { select: { formation_id: true, level_id: true } },
+      resources: { select: { storage_path: true } },
+      _count: { select: { questions: true } },
+    },
+  });
+  if (!lesson) return scopeError;
+  const scope = await getClassScope(db, ctx);
+  if (!inClass(scope, { formationId: lesson.modules.formation_id, levelId: lesson.modules.level_id })) return scopeError;
+  if (lesson._count.questions) return { ok: false, error: "Impossible : des questions d'évaluation renvoient vers cette leçon." };
+
+  await db.lessons.delete({ where: { id: lessonId } });
+  for (const r of lesson.resources) if (r.storage_path?.startsWith("cours/")) await removeUpload(r.storage_path);
+  await audit(ctx.userId, "lesson.delete", "lesson", lessonId, { title: lesson.title });
+  revalidatePath(CLASS_PATH);
+  revalidatePath("/espace-etudiant/cours");
+  return { ok: true };
+}
+
+/** Supprime un fichier ou un lien pédagogique de la classe (le fichier déposé est retiré du stockage). */
+export async function deleteResourceAction(input: unknown): Promise<ActionResult> {
+  const parsed = z.object({ resourceId: uuid }).safeParse(input);
+  if (!parsed.success) return { ok: false, error: "Requête invalide." };
+  const g = await guard(KINDS_ROLES, CLASS_PATH);
+  if (!g.ok) return { ok: false, error: g.error };
+  const { ctx, db } = g;
+  const { resourceId } = parsed.data;
+
+  const resource = await db.resources.findUnique({
+    where: { id: resourceId },
+    select: { title: true, storage_path: true, modules: { select: { formation_id: true, level_id: true } } },
+  });
+  if (!resource) return scopeError;
+  const scope = await getClassScope(db, ctx);
+  if (!inClass(scope, { formationId: resource.modules.formation_id, levelId: resource.modules.level_id })) return scopeError;
+
+  await db.resources.delete({ where: { id: resourceId } });
+  if (resource.storage_path?.startsWith("cours/")) await removeUpload(resource.storage_path);
+  await audit(ctx.userId, "resource.delete", "resource", resourceId, { title: resource.title });
+  revalidatePath(CLASS_PATH);
+  revalidatePath("/espace-etudiant/cours");
+  return { ok: true };
+}
+
 /** Retire un étudiant admis de la classe : il perd l'accès complet et retombe sur le suivi de candidature. */
 export async function removeClassStudentAction(input: unknown): Promise<ActionResult> {
   const parsed = z.object({ userId: uuid }).safeParse(input);

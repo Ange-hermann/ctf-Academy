@@ -1244,6 +1244,83 @@ export async function getClassModules(ctx: StudentContext): Promise<ClassModuleO
   }));
 }
 
+export type ClassLessonRow = {
+  id: string;
+  title: string;
+  kind: string;
+  isExample: boolean;
+  moduleTitle: string;
+  formationSlug: string;
+  levelLabel: string | null;
+  filesCount: number;
+  linkedQuestions: number;
+};
+
+export type ClassResourceRow = {
+  id: string;
+  title: string;
+  kind: string;
+  moduleTitle: string;
+  lessonTitle: string | null;
+  formationSlug: string;
+  levelLabel: string | null;
+  hasFile: boolean;
+  sizeBytes: number | null;
+};
+
+export type ClassContent = { lessons: ClassLessonRow[]; resources: ClassResourceRow[] };
+
+/** Leçons et ressources publiés dans les modules de la classe (suivi et suppression par l'équipe). */
+export async function getClassContent(ctx: StudentContext): Promise<ClassContent> {
+  assert(ctx, ["admin", "trainer", "pedagogy", "pastor"]);
+  const db = getDb();
+  const empty: ClassContent = { lessons: [], resources: [] };
+  if (!db) return empty;
+  const scope = await getClassScope(db, ctx);
+  if (noClass(scope)) return empty;
+  const moduleInclude = {
+    select: { title: true, sort_order: true, formations: { select: { slug: true } }, levels: { select: { number: true } } },
+  } as const;
+  const [lessons, resources] = await Promise.all([
+    db.lessons.findMany({
+      where: { modules: moduleWhere(scope) },
+      include: { modules: moduleInclude, _count: { select: { resources: true, questions: true } } },
+    }),
+    db.resources.findMany({
+      where: { modules: moduleWhere(scope) },
+      include: { modules: moduleInclude, lessons: { select: { title: true } } },
+    }),
+  ]);
+  const orderKey = (m: { formations: { slug: string }; sort_order: number }, item: number) =>
+    `${m.formations.slug}|${String(m.sort_order).padStart(3, "0")}|${String(item).padStart(3, "0")}`;
+  lessons.sort((a, b) => orderKey(a.modules, a.sort_order).localeCompare(orderKey(b.modules, b.sort_order)));
+  resources.sort((a, b) => orderKey(a.modules, a.sort_order).localeCompare(orderKey(b.modules, b.sort_order)));
+  return {
+    lessons: lessons.map((l) => ({
+      id: l.id,
+      title: l.title,
+      kind: l.kind,
+      isExample: l.is_example,
+      moduleTitle: l.modules.title,
+      formationSlug: l.modules.formations.slug,
+      levelLabel: l.modules.levels ? `Niveau ${l.modules.levels.number}` : null,
+      filesCount: l._count.resources,
+      linkedQuestions: l._count.questions,
+    })),
+    resources: resources.map((r) => ({
+      id: r.id,
+      title: r.title,
+      kind: r.kind,
+      moduleTitle: r.modules.title,
+      lessonTitle: r.lessons?.title ?? null,
+      formationSlug: r.modules.formations.slug,
+      levelLabel: r.modules.levels ? `Niveau ${r.modules.levels.number}` : null,
+      hasFile: !!r.storage_path,
+      sizeBytes: r.size_bytes,
+    })),
+  };
+}
+
 export type ClassStudentDetail = {
   userId: string;
   name: string;
