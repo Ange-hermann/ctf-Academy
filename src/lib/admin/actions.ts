@@ -1409,11 +1409,11 @@ const moduleSchema = z.object({
   durationMinutes: z.coerce.number().int().min(0).max(2000).optional(),
 });
 
-/** Crée un module dans le programme d'une formation — structure pédagogique, réservée à l'admin et au responsable pédagogique. */
+/** Crée un module dans le programme d'une formation — borné au périmètre de la classe (formateur : sa formation et son niveau). */
 export async function createModuleAction(input: unknown): Promise<ActionResult> {
   const parsed = moduleSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: "Données invalides.", fieldErrors: zodFieldErrors(parsed.error) };
-  const g = await guard(["admin", "pedagogy"], PEDAGOGY_PATH);
+  const g = await guard(KINDS_ROLES, PEDAGOGY_PATH);
   if (!g.ok) return { ok: false, error: g.error };
   const { ctx, db } = g;
   const d = parsed.data;
@@ -1425,6 +1425,8 @@ export async function createModuleAction(input: unknown): Promise<ActionResult> 
     const level = await db.levels.findFirst({ where: { id: levelId, formation_id: d.formationId }, select: { id: true } });
     if (!level) return { ok: false, error: "Ce niveau n'appartient pas à la formation choisie." };
   }
+  const scope = await getClassScope(db, ctx);
+  if (!inClass(scope, { formationId: d.formationId, levelId })) return scopeError;
 
   const base = slugify(d.title) || "module";
   let slug = base;

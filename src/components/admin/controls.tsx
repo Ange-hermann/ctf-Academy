@@ -984,7 +984,7 @@ export function NewClassThreadForm({ students }: { students: { userId: string; n
 
 const dangerBtn = "min-h-9 rounded-lg border border-danger/40 px-3 text-xs text-danger-light transition-colors hover:bg-danger/10 disabled:opacity-50";
 
-type FormationOpt = { id: string; slug: string; name: string; label: string };
+type FormationOpt = { id: string; slug: string; name: string; label: string; levelId?: string | null };
 type ModuleOpt = { id: string; title: string; formationSlug: string; levelLabel: string | null };
 
 /** Programme un cours en direct — apparaît dans le calendrier des étudiants. */
@@ -1541,11 +1541,12 @@ export function RecordPaymentForm({ targets }: { targets: PaymentTarget[] }) {
 
 export type ProgramLevelOpt = { id: string; formationId: string; number: number; title: string };
 
-/** Crée un module dans le programme d'une formation (structure pédagogique : admin + pédagogie). */
+/** Crée un module dans le programme d'une formation — l'équipe agit dans le périmètre de sa classe. */
 export function ModuleForm({ formations, levels }: { formations: FormationOpt[]; levels: ProgramLevelOpt[] }) {
   const { pending, run } = useRun();
   const [formationId, setFormationId] = useState(formations[0]?.id ?? "");
   const levelOptions = levels.filter((l) => l.formationId === formationId);
+  const transverseAllowed = !formations.find((f) => f.id === formationId)?.levelId;
 
   return (
     <form
@@ -1575,7 +1576,7 @@ export function ModuleForm({ formations, levels }: { formations: FormationOpt[];
           ))}
         </select>
         <select name="levelId" className={selectClass} aria-label="Niveau" defaultValue="">
-          <option value="">Toute la formation (transverse)</option>
+          {transverseAllowed && <option value="">Toute la formation (transverse)</option>}
           {levelOptions.map((l) => (
             <option key={l.id} value={l.id}>
               Niveau {l.number} — {l.title}

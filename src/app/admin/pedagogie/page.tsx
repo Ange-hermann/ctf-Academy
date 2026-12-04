@@ -1,14 +1,13 @@
 import { AdminIntro, AdminSection, AdminTable } from "@/components/admin/ui";
 import { AnnouncementForm, CalendarEventForm, DeleteScheduleButton, LiveSessionForm, ModuleForm } from "@/components/admin/controls";
 import { adminRoutes } from "@/config/admin-nav";
-import { hasAdminRole, requireAdminRoles } from "@/lib/admin/session";
+import { requireAdminRoles } from "@/lib/admin/session";
 import { getClassFormations, getClassModules, getClassSchedule, getPedagogyOverview, getProgramLevels } from "@/lib/admin/queries";
 
 const fmt = (iso: string) => new Date(iso).toLocaleString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 
 export default async function PedagogiePage() {
   const ctx = await requireAdminRoles(["admin", "pedagogy", "trainer", "pastor"], adminRoutes.pedagogy);
-  const canProgram = hasAdminRole(ctx, ["admin", "pedagogy"]);
   const [rows, formations, modules, schedule, levels] = await Promise.all([
     getPedagogyOverview(ctx),
     getClassFormations(ctx),
@@ -49,11 +48,12 @@ export default async function PedagogiePage() {
 
       {formations.length > 0 && (
         <div className="mt-6 space-y-6">
-          {canProgram && (
-            <AdminSection title="Créer un module">
-              <ModuleForm formations={formations} levels={levels} />
-            </AdminSection>
-          )}
+          <AdminSection title="Créer un module">
+            <ModuleForm
+              formations={formations}
+              levels={levels.filter((l) => formations.some((f) => f.id === l.formationId && (f.levelId === null || f.levelId === l.id)))}
+            />
+          </AdminSection>
 
           <AdminSection title={`Cours en direct (${schedule.sessions.length})`}>
             {schedule.sessions.length > 0 && (
