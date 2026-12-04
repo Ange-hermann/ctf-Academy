@@ -41,8 +41,8 @@ export default async function AssessmentsPage() {
                   {g.title} <span className="font-sans text-sm text-blanc/50">({list.length})</span>
                 </h2>
                 <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-                  {list.map((a, i) => (
-                    <li key={a.id} className="cascade" style={{ "--i": i } as React.CSSProperties}>
+                  {list.map((a) => (
+                    <li key={a.id}>
                       <AssessmentCard assessment={a} tz={ctx.timezone} />
                     </li>
                   ))}

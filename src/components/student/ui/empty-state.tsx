@@ -19,9 +19,9 @@ export function EmptyState({
 }) {
   return (
     <div
-      className={cn("rounded-3xl border border-dashed border-or/25 bg-noir-soft/40 px-6 py-10 text-center", className)}
+      className={cn("rounded-2xl border border-dashed border-or/25 bg-noir-soft/40 px-6 py-10 text-center", className)}
     >
-      <span className="mx-auto grid size-14 place-items-center rounded-full border border-or/30 bg-or/5 shadow-gold">
+      <span className="mx-auto grid size-14 place-items-center rounded-full border border-or/30 bg-or/5 shadow-card">
         <Icon aria-hidden className="size-6 text-or-light" />
       </span>
       <h2 className="mt-4 font-sans text-lg font-semibold text-blanc">{title}</h2>

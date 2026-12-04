@@ -38,9 +38,9 @@ export default async function ProgressPage() {
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
         <div className="space-y-6">
           {/* Vue d'ensemble */}
-          <section aria-labelledby="overview" className="flex flex-col items-center gap-6 rounded-3xl border border-line bg-gradient-card p-6 sm:flex-row">
+          <section aria-labelledby="overview" className="flex flex-col items-center gap-6 rounded-2xl border border-line bg-noir-card p-6 sm:flex-row">
             <ProgressRing value={learning.percent} size={140} stroke={10}>
-              <span className="font-display text-4xl text-gradient-or tabular">
+              <span className="font-display text-4xl text-or-light tabular">
                 <CountUp value={learning.percent} suffix="%" />
               </span>
             </ProgressRing>
@@ -64,8 +64,8 @@ export default async function ProgressPage() {
           </section>
 
           {/* Mots clés travaillés */}
-          <section aria-labelledby="kw-title" className="rounded-3xl border border-line bg-gradient-card p-6">
-            <h2 id="kw-title" className="font-sans text-sm font-semibold tracking-[0.18em] text-or-light uppercase">
+          <section aria-labelledby="kw-title" className="rounded-2xl border border-line bg-noir-card p-6">
+            <h2 id="kw-title" className="font-display text-base font-semibold text-blanc">
               Les 5 mots clés dans mes modules
             </h2>
             {compass.length === 0 ? (
@@ -99,7 +99,7 @@ export default async function ProgressPage() {
               Mes étapes et modules
             </h2>
             {learning.levels.map((level) => (
-              <div key={level.id} className={cn("rounded-3xl border bg-gradient-card p-5", level.status === "locked" ? "border-line opacity-70" : "border-line")}>
+              <div key={level.id} className={cn("rounded-2xl border bg-noir-card p-5", level.status === "locked" ? "border-line opacity-70" : "border-line")}>
                 <div className="flex flex-wrap items-center gap-3">
                   <h3 className="text-lg tracking-wide text-blanc">{level.title}</h3>
                   <Badge tone={levelBadgeTone[level.status]}>{levelStatusLabels[level.status]}</Badge>
@@ -135,8 +135,8 @@ export default async function ProgressPage() {
 
         <div className="space-y-6">
           {/* Activité récente */}
-          <section aria-labelledby="activity-title" className="rounded-3xl border border-line bg-gradient-card p-5 sm:p-6">
-            <h2 id="activity-title" className="flex items-center gap-2 font-sans text-sm font-semibold tracking-[0.18em] text-or-light uppercase">
+          <section aria-labelledby="activity-title" className="rounded-2xl border border-line bg-noir-card p-5 sm:p-6">
+            <h2 id="activity-title" className="flex items-center gap-2 font-display text-base font-semibold text-blanc">
               <History aria-hidden className="size-4" /> Activité récente
             </h2>
             {activity.length === 0 ? (
@@ -165,8 +165,8 @@ export default async function ProgressPage() {
           </section>
 
           {/* Notes */}
-          <section aria-labelledby="grades-title" className="rounded-3xl border border-line bg-gradient-card p-5 sm:p-6">
-            <h2 id="grades-title" className="flex items-center gap-2 font-sans text-sm font-semibold tracking-[0.18em] text-or-light uppercase">
+          <section aria-labelledby="grades-title" className="rounded-2xl border border-line bg-noir-card p-5 sm:p-6">
+            <h2 id="grades-title" className="flex items-center gap-2 font-display text-base font-semibold text-blanc">
               <Medal aria-hidden className="size-4" /> Mes notes
             </h2>
             {grades.length === 0 ? (

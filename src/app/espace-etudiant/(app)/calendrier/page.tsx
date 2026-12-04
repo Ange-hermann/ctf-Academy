@@ -60,8 +60,8 @@ export default async function CalendarPage({ searchParams }: PageProps<"/espace-
         <CalendarMonth year={year} month={month} events={events} tz={ctx.timezone} />
 
         <div className="space-y-4">
-          <section aria-labelledby="events-title" className="rounded-3xl border border-line bg-gradient-card p-5 sm:p-6">
-            <h2 id="events-title" className="font-sans text-sm font-semibold tracking-[0.18em] text-or-light uppercase">
+          <section aria-labelledby="events-title" className="rounded-2xl border border-line bg-noir-card p-5 sm:p-6">
+            <h2 id="events-title" className="font-display text-base font-semibold text-blanc">
               Événements du mois ({inMonth.length})
             </h2>
             {days.length === 0 ? (
@@ -82,8 +82,8 @@ export default async function CalendarPage({ searchParams }: PageProps<"/espace-
             )}
           </section>
 
-          <section aria-labelledby="reminders-title" className="rounded-3xl border border-line bg-gradient-card p-5 sm:p-6">
-            <h2 id="reminders-title" className="font-sans text-sm font-semibold tracking-[0.18em] text-or-light uppercase">
+          <section aria-labelledby="reminders-title" className="rounded-2xl border border-line bg-noir-card p-5 sm:p-6">
+            <h2 id="reminders-title" className="font-display text-base font-semibold text-blanc">
               Mes rappels
             </h2>
             <p className="mt-2 text-sm text-blanc/60">

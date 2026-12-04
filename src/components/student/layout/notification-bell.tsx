@@ -88,7 +88,7 @@ export function NotificationBell({ initial }: { initial: NotificationItem[] }) {
         aria-expanded={open}
         aria-controls="notifications-panel"
         aria-label={unread ? `Notifications : ${unread} non lue${unread > 1 ? "s" : ""}` : "Notifications"}
-        className="relative grid size-11 place-items-center rounded-full text-blanc/75 transition-colors hover:bg-or/10 hover:text-or-light"
+        className="relative grid size-11 place-items-center rounded-xl border border-line text-blanc/75 transition-colors hover:bg-or/10 hover:text-or-light"
       >
         <Bell aria-hidden className="size-5" />
         {unread > 0 && (
@@ -117,7 +117,7 @@ export function NotificationBell({ initial }: { initial: NotificationItem[] }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-x-3 top-18 z-50 origin-top-right overflow-hidden rounded-2xl border border-or/30 bg-noir-card/98 shadow-gold-lg sm:absolute sm:inset-x-auto sm:top-13 sm:right-0 sm:w-96"
+            className="fixed inset-x-3 top-18 z-50 origin-top-right overflow-hidden rounded-2xl border border-or/30 bg-noir-card/98 shadow-card sm:absolute sm:inset-x-auto sm:top-13 sm:right-0 sm:w-96"
           >
             <div className="flex items-center justify-between border-b border-line px-4 py-3">
               <p className="font-semibold text-blanc">Notifications</p>

@@ -43,7 +43,7 @@ export default async function DiacresCoursPage() {
               <li key={m.id}>
                 <Link
                   href={moduleHref(m.slug)}
-                  className="group flex h-full flex-col rounded-2xl border border-line bg-gradient-card p-4 transition-colors hover:border-or/40"
+                  className="group flex h-full flex-col rounded-2xl border border-line bg-noir-card p-4 transition-colors hover:border-or/40"
                 >
                   <p className="font-medium text-blanc group-hover:text-or-light">{m.title}</p>
                   <p className="mt-1 text-sm text-blanc/55">

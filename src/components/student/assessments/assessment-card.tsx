@@ -35,7 +35,7 @@ export function AssessmentCard({ assessment, tz }: { assessment: AssessmentSumma
         : null;
 
   return (
-    <article className={cn("flex h-full flex-col rounded-3xl border border-line bg-gradient-card p-5", a.status === "closed" && "opacity-70")}>
+    <article className={cn("flex h-full flex-col rounded-2xl border border-line bg-noir-card p-5", a.status === "closed" && "opacity-70")}>
       <div className="flex flex-wrap items-center gap-2">
         <Badge tone={a.kind === "exam" ? "danger" : a.kind === "exercise" ? "warning" : "gold"}>{assessmentKindLabels[a.kind]}</Badge>
         <Badge tone={statusTone[a.status]} dot>

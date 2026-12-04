@@ -8,9 +8,9 @@ type Item = { id: string; title: string; body: string; pinned: boolean; publishe
 
 export function AnnouncementsMini({ items, tz }: { items: Item[]; tz: string }) {
   return (
-    <section aria-labelledby="announce-title" className="h-full rounded-3xl border border-line bg-gradient-card p-6">
+    <section aria-labelledby="announce-title" className="h-full rounded-2xl border border-or/25 bg-noir-card p-5 shadow-card">
       <div className="flex items-center justify-between">
-        <h2 id="announce-title" className="font-sans text-sm font-semibold tracking-[0.2em] text-or-light uppercase">
+        <h2 id="announce-title" className="font-display text-base font-semibold text-blanc">
           Annonces récentes
         </h2>
         <Link
@@ -30,7 +30,7 @@ export function AnnouncementsMini({ items, tz }: { items: Item[]; tz: string }) 
             <li key={a.id}>
               <Link
                 href={`${studentRoutes.messages}/annonces#${a.id}`}
-                className="block rounded-2xl border border-line bg-noir/40 p-4 transition-colors hover:border-or/40"
+                className="block rounded-xl border border-line bg-noir-soft p-4 transition-colors hover:border-or/40"
               >
                 <div className="flex flex-wrap items-center gap-2">
                   {a.pinned && <Pin aria-label="Épinglée" className="size-4 text-or" />}

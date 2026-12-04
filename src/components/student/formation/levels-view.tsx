@@ -22,7 +22,7 @@ export function LevelsView({ levels }: { levels: LevelSummary[] }) {
       {levels.map((level) => {
         const meta = statusMeta[level.status];
         return (
-          <li key={level.id} className="rounded-3xl border border-line bg-gradient-card p-5 sm:p-6">
+          <li key={level.id} className="rounded-2xl border border-line bg-noir-card p-5 sm:p-6">
             <div className="flex flex-wrap items-center gap-3">
               <span className="grid size-11 place-items-center rounded-2xl border border-or/30 bg-or/10 font-sans text-lg font-semibold text-or-light">
                 {level.number}

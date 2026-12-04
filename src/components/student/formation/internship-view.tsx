@@ -59,7 +59,7 @@ export function InternshipView({ stage, eyebrow, href, timezone, reportHref, emp
         crumbs={[{ label: "Suivi du stage pratique", href }]}
       />
 
-      <section className="rounded-3xl border border-line bg-gradient-card p-5 sm:p-6" aria-labelledby="stage-info">
+      <section className="rounded-2xl border border-line bg-noir-card p-5 sm:p-6" aria-labelledby="stage-info">
         <div className="flex flex-wrap items-center gap-3">
           <span className="grid size-11 place-items-center rounded-2xl border border-or/30 bg-or/10 text-or-light">
             <MapPin aria-hidden className="size-5" />
@@ -154,7 +154,7 @@ export function InternshipView({ stage, eyebrow, href, timezone, reportHref, emp
       </div>
 
       {reportHref && (
-        <section aria-labelledby="stage-report" className="mt-8 rounded-3xl border border-line bg-gradient-card p-5 sm:p-6">
+        <section aria-labelledby="stage-report" className="mt-8 rounded-2xl border border-line bg-noir-card p-5 sm:p-6">
           <div className="flex flex-wrap items-center gap-3">
             <span className="grid size-11 place-items-center rounded-2xl border border-or/30 bg-or/10 text-or-light">
               <FileText aria-hidden className="size-5" />

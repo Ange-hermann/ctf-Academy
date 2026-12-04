@@ -5,7 +5,7 @@ import { studentRoutes } from "@/config/student-nav";
 
 export default function StudentNotFound() {
   return (
-    <div className="mx-auto max-w-lg rounded-3xl border border-line bg-gradient-card p-8 text-center">
+    <div className="mx-auto max-w-lg rounded-2xl border border-line bg-noir-card p-8 text-center">
       <Compass aria-hidden className="mx-auto size-10 text-or" />
       <h1 className="mt-4 text-2xl tracking-wide">Contenu introuvable</h1>
       <p className="mt-2 text-blanc/70">

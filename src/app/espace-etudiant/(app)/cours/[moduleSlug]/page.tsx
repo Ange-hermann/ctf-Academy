@@ -38,7 +38,7 @@ export default async function ModulePage({ params }: PageProps<"/espace-etudiant
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="space-y-6">
-          <section className="overflow-hidden rounded-3xl border border-line bg-gradient-card">
+          <section className="overflow-hidden rounded-2xl border border-line bg-noir-card">
             <ModuleCover module={module} className="h-36 sm:h-44" />
             <div className="space-y-5 p-6">
               <div className="flex flex-wrap items-center gap-2">
@@ -53,7 +53,7 @@ export default async function ModulePage({ params }: PageProps<"/espace-etudiant
               <p className="text-blanc/75">{module.description}</p>
               {module.objectives.length > 0 && (
                 <div>
-                  <h2 className="flex items-center gap-2 font-sans text-sm font-semibold tracking-[0.18em] text-or-light uppercase">
+                  <h2 className="flex items-center gap-2 font-display text-base font-semibold text-blanc">
                     <Target aria-hidden className="size-4" /> Objectifs
                   </h2>
                   <ul className="mt-3 space-y-2">
@@ -68,8 +68,8 @@ export default async function ModulePage({ params }: PageProps<"/espace-etudiant
             </div>
           </section>
 
-          <section aria-labelledby="lessons-title" className="rounded-3xl border border-line bg-gradient-card p-6">
-            <h2 id="lessons-title" className="font-sans text-sm font-semibold tracking-[0.18em] text-or-light uppercase">
+          <section aria-labelledby="lessons-title" className="rounded-2xl border border-line bg-noir-card p-6">
+            <h2 id="lessons-title" className="font-display text-base font-semibold text-blanc">
               Leçons ({module.completed}/{module.total})
             </h2>
             <ol className="mt-4 space-y-2">
@@ -109,8 +109,8 @@ export default async function ModulePage({ params }: PageProps<"/espace-etudiant
             </ol>
           </section>
 
-          <section aria-labelledby="resources-title" className="rounded-3xl border border-line bg-gradient-card p-6">
-            <h2 id="resources-title" className="mb-4 font-sans text-sm font-semibold tracking-[0.18em] text-or-light uppercase">
+          <section aria-labelledby="resources-title" className="rounded-2xl border border-line bg-noir-card p-6">
+            <h2 id="resources-title" className="mb-4 font-display text-base font-semibold text-blanc">
               Ressources du module
             </h2>
             <ResourceList resources={resources} />
@@ -118,7 +118,7 @@ export default async function ModulePage({ params }: PageProps<"/espace-etudiant
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
-          <div className="flex items-center gap-4 rounded-3xl border border-line bg-gradient-card p-5">
+          <div className="flex items-center gap-4 rounded-2xl border border-line bg-noir-card p-5">
             <ProgressRing value={module.percent} size={72} stroke={6}>
               <span className="font-display text-lg text-blanc tabular">{module.percent}%</span>
             </ProgressRing>
@@ -142,7 +142,7 @@ export default async function ModulePage({ params }: PageProps<"/espace-etudiant
           )}
           {lives.length > 0 && (
             <div className="space-y-3">
-              <h2 className="font-sans text-sm font-semibold tracking-[0.18em] text-or-light uppercase">Séances Zoom liées</h2>
+              <h2 className="font-display text-base font-semibold text-blanc">Séances Zoom liées</h2>
               {lives.map((l) => (
                 <LiveSessionCard key={l.id} live={l} tz={ctx.timezone} />
               ))}

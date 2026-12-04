@@ -47,8 +47,8 @@ export default async function AssessmentPage({ params }: PageProps<"/espace-etud
       />
 
       <div className="space-y-5">
-        <section className="rounded-3xl border border-line bg-gradient-card p-6">
-          <h2 className="font-sans text-sm font-semibold tracking-[0.18em] text-or-light uppercase">Consignes</h2>
+        <section className="rounded-2xl border border-line bg-noir-card p-6">
+          <h2 className="font-display text-base font-semibold text-blanc">Consignes</h2>
           <p className="mt-3 whitespace-pre-line text-blanc/80">{a.instructions || "Lisez attentivement chaque question avant de répondre."}</p>
           <dl className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {[
@@ -94,8 +94,8 @@ export default async function AssessmentPage({ params }: PageProps<"/espace-etud
         </div>
 
         {history.length > 0 && (
-          <section aria-labelledby="history" className="rounded-3xl border border-line bg-gradient-card p-6">
-            <h2 id="history" className="font-sans text-sm font-semibold tracking-[0.18em] text-or-light uppercase">
+          <section aria-labelledby="history" className="rounded-2xl border border-line bg-noir-card p-6">
+            <h2 id="history" className="font-display text-base font-semibold text-blanc">
               Mes tentatives
             </h2>
             <ul className="mt-3 divide-y divide-line">

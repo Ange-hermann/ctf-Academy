@@ -34,7 +34,7 @@ export default async function EdsGraduationPage() {
       />
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <section className="rounded-3xl border border-line bg-gradient-card p-5" aria-labelledby="grad-hours">
+        <section className="rounded-2xl border border-line bg-noir-card p-5" aria-labelledby="grad-hours">
           <div className="flex items-center gap-3">
             <span className="grid size-11 place-items-center rounded-2xl border border-or/30 bg-or/10 text-or-light">
               <HandHeart aria-hidden className="size-5" />
@@ -52,7 +52,7 @@ export default async function EdsGraduationPage() {
           </p>
         </section>
 
-        <section className="rounded-3xl border border-line bg-gradient-card p-5" aria-labelledby="grad-steps">
+        <section className="rounded-2xl border border-line bg-noir-card p-5" aria-labelledby="grad-steps">
           <div className="flex items-center gap-3">
             <span className="grid size-11 place-items-center rounded-2xl border border-or/30 bg-or/10 text-or-light">
               <Clock3 aria-hidden className="size-5" />

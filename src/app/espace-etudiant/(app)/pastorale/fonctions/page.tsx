@@ -18,7 +18,7 @@ export default async function PastoraleFonctionsPage() {
         description="Les outils propres à votre formation seront définis par l'équipe pédagogique."
         crumbs={[{ label: "Fonctions de l'École", href: `${formationBase.pastorale}/fonctions` }]}
       />
-      <section className="rounded-3xl border border-line bg-gradient-card p-6">
+      <section className="rounded-2xl border border-line bg-noir-card p-6">
         <EmptyState
           icon={BookOpen}
           title="Fonctions à définir"

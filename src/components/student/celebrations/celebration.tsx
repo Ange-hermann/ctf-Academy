@@ -107,7 +107,7 @@ export function CompletionSheet({
       initial={{ opacity: 0, y: 40, scale: 0.96 }}
       animate={{ opacity: 1, y: 0, scale: 1, transition: { type: "spring", stiffness: 320, damping: 26 } }}
       exit={{ opacity: 0, y: 24, scale: 0.97, transition: { duration: 0.2 } }}
-      className="fixed inset-x-4 bottom-24 z-50 mx-auto max-w-md rounded-3xl border border-or/40 bg-noir-card/95 p-5 shadow-gold-lg backdrop-blur lg:bottom-8"
+      className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-md rounded-2xl border border-or/40 bg-noir-card/95 p-5 shadow-card backdrop-blur sm:bottom-8"
     >
       <button
         type="button"
@@ -123,7 +123,7 @@ export function CompletionSheet({
           <GoldBurst />
         </div>
         <div className="min-w-0">
-          <p className="font-display text-lg tracking-wide text-gradient-or">{title}</p>
+          <p className="font-display text-lg font-semibold text-or-light">{title}</p>
           <p className="mt-0.5 text-sm text-blanc/70">{description}</p>
         </div>
       </div>

@@ -46,7 +46,7 @@ export default async function DiacresConsecrationPage() {
         ) : (
           <ul className="space-y-4">
             {evaluations.map((e) => (
-              <li key={e.id} className="rounded-3xl border border-line bg-gradient-card p-5 sm:p-6">
+              <li key={e.id} className="rounded-2xl border border-line bg-noir-card p-5 sm:p-6">
                 <div className="flex flex-wrap items-center gap-3">
                   <span className="grid size-11 place-items-center rounded-2xl border border-or/30 bg-or/10 text-or-light">
                     <ClipboardCheck aria-hidden className="size-5" />

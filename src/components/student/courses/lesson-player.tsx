@@ -194,7 +194,7 @@ export function LessonPlayer({ detail, timezone }: { detail: LessonDetail; timez
             </p>
           )}
           {lesson.kind === "audio" && lesson.audioUrl && (
-            <div className="mb-6 flex flex-col gap-4 rounded-3xl border border-or/25 bg-gradient-card p-5 sm:flex-row sm:items-center sm:p-6">
+            <div className="mb-6 flex flex-col gap-4 rounded-2xl border border-or/25 bg-noir-card p-5 sm:flex-row sm:items-center sm:p-6">
               <span className="grid size-14 shrink-0 place-items-center rounded-2xl border border-or/30 bg-or/10 text-or-light">
                 <Headphones aria-hidden className="size-7" />
               </span>
@@ -214,7 +214,7 @@ export function LessonPlayer({ detail, timezone }: { detail: LessonDetail; timez
             <p className="mb-6 rounded-2xl border border-line bg-noir/40 p-5 text-blanc/60">L&rsquo;enregistrement audio de cette leçon sera publié prochainement.</p>
           )}
           {pdfResource && (
-            <div className="mb-6 overflow-hidden rounded-3xl border border-line">
+            <div className="mb-6 overflow-hidden rounded-2xl border border-line">
               <iframe src={`${pdfResource.href}#view=FitH`} title={pdfResource.title} className="h-[70dvh] w-full bg-blanc" loading="lazy" />
             </div>
           )}
@@ -250,7 +250,7 @@ export function LessonPlayer({ detail, timezone }: { detail: LessonDetail; timez
             })}
           </div>
 
-          <div className="mt-6 rounded-3xl border border-line bg-gradient-card p-5 sm:p-8">
+          <div className="mt-6 rounded-2xl border border-line bg-noir-card p-5 sm:p-8">
             {tab === "contenu" && (
               <div id="panel-contenu" role="tabpanel" aria-labelledby="tab-contenu" ref={contentRef}>
                 {lesson.content ? (
@@ -314,7 +314,7 @@ export function LessonPlayer({ detail, timezone }: { detail: LessonDetail; timez
           <aside
             className={cn(
               "lg:sticky lg:top-24 lg:self-start",
-              "rounded-3xl border border-line bg-gradient-card p-4",
+              "rounded-2xl border border-line bg-noir-card p-4",
               !listOpen && "hidden lg:block",
             )}
           >

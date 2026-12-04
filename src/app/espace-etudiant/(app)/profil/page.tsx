@@ -37,7 +37,7 @@ export default async function ProfilePage() {
 
       <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
         {/* Identité */}
-        <section aria-labelledby="identity-title" className="rounded-3xl border border-line bg-gradient-card p-6">
+        <section aria-labelledby="identity-title" className="rounded-2xl border border-line bg-noir-card p-6">
           <h2 id="identity-title" className="sr-only">
             Identité
           </h2>
@@ -78,8 +78,8 @@ export default async function ProfilePage() {
 
         <div className="space-y-6">
           {/* Préférences */}
-          <section id="preferences" aria-labelledby="prefs-title" className="scroll-mt-24 rounded-3xl border border-line bg-gradient-card p-5 sm:p-6">
-            <h2 id="prefs-title" className="font-sans text-sm font-semibold tracking-[0.18em] text-or-light uppercase">
+          <section id="preferences" aria-labelledby="prefs-title" className="scroll-mt-24 rounded-2xl border border-line bg-noir-card p-5 sm:p-6">
+            <h2 id="prefs-title" className="font-display text-base font-semibold text-blanc">
               Préférences
             </h2>
             <div className="mt-5">
@@ -92,8 +92,8 @@ export default async function ProfilePage() {
           </section>
 
           {/* Sécurité */}
-          <section aria-labelledby="security-title" className="rounded-3xl border border-line bg-gradient-card p-5 sm:p-6">
-            <h2 id="security-title" className="font-sans text-sm font-semibold tracking-[0.18em] text-or-light uppercase">
+          <section aria-labelledby="security-title" className="rounded-2xl border border-line bg-noir-card p-5 sm:p-6">
+            <h2 id="security-title" className="font-display text-base font-semibold text-blanc">
               Sécurité
             </h2>
             <p className="mt-3 text-sm text-blanc/60">

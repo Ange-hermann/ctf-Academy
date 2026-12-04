@@ -60,7 +60,7 @@ export default async function DiacresMemoirePage() {
         crumbs={[{ label: "Mémoire et soutenance", href: HREF }]}
       />
 
-      <section className="rounded-3xl border border-line bg-gradient-card p-5 sm:p-6" aria-labelledby="thesis-title">
+      <section className="rounded-2xl border border-line bg-noir-card p-5 sm:p-6" aria-labelledby="thesis-title">
         <div className="flex flex-wrap items-center gap-3">
           <span className="grid size-11 place-items-center rounded-2xl border border-or/30 bg-or/10 text-or-light">
             <BookMarked aria-hidden className="size-5" />

@@ -110,7 +110,7 @@ export function CommandPalette({ items }: { items: StudentNavItem[] }) {
             initial={{ opacity: 0, y: -12, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1, transition: { type: "spring", stiffness: 420, damping: 32 } }}
             exit={{ opacity: 0, y: -8, scale: 0.98, transition: { duration: 0.15 } }}
-            className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-or/30 bg-noir-card shadow-gold-lg"
+            className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-or/30 bg-noir-card shadow-card"
             onKeyDown={onKeyDown}
           >
             <div className="flex items-center gap-3 border-b border-line px-4">

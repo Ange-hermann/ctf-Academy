@@ -164,7 +164,7 @@ export function QuizRunner({ quizId, title, kindLabel, passScore, attempt, quest
 
       <ol className="space-y-5">
         {questions.map((q, i) => (
-          <li key={q.id} className="rounded-3xl border border-line bg-gradient-card p-5 sm:p-6">
+          <li key={q.id} className="rounded-2xl border border-line bg-noir-card p-5 sm:p-6">
             <fieldset>
               <legend className="sr-only">
                 Question {i + 1} : {q.prompt}
@@ -187,8 +187,8 @@ export function QuizRunner({ quizId, title, kindLabel, passScore, attempt, quest
         ))}
       </ol>
 
-      <div className="sticky bottom-20 z-20 mt-6 lg:bottom-6">
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-or/30 bg-noir-card/95 p-4 shadow-gold backdrop-blur">
+      <div className="sticky bottom-4 z-20 mt-6 lg:bottom-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-or/30 bg-noir-card/95 p-4 shadow-card backdrop-blur">
           <p className="text-sm text-blanc/60">
             {answeredCount === questions.length ? (
               <span className="flex items-center gap-1.5 text-success-light">
@@ -220,7 +220,7 @@ export function QuizRunner({ quizId, title, kindLabel, passScore, attempt, quest
               initial={{ scale: 0.94, y: 16 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.96, y: 8 }}
-              className="w-full max-w-md rounded-3xl border border-or/30 bg-noir-card p-6 shadow-gold-lg"
+              className="w-full max-w-md rounded-2xl border border-or/30 bg-noir-card p-6 shadow-card"
               onClick={(e) => e.stopPropagation()}
             >
               <CheckCircle2 aria-hidden className="size-10 text-or-light" />

@@ -61,7 +61,7 @@ export default async function StudentApplicationPage() {
         )}
 
         {pendingInvite && (
-          <div className="rounded-3xl border border-or/30 bg-or/5 p-6 sm:p-7">
+          <div className="rounded-2xl border border-or/30 bg-or/5 p-6 sm:p-7">
             <Hourglass aria-hidden className="size-8 text-or" />
             <h2 className="mt-4 font-sans text-lg font-semibold text-blanc">Votre inscription est en cours de validation</h2>
             <p className="mt-2 text-blanc/70">
@@ -73,7 +73,7 @@ export default async function StudentApplicationPage() {
 
         {ctx.applications.length === 0 ? (
           !pendingInvite && (
-            <div className="rounded-3xl border border-dashed border-line p-8 text-center">
+            <div className="rounded-2xl border border-dashed border-line p-8 text-center">
               <FileSearch aria-hidden className="mx-auto size-10 text-or" />
               <h2 className="mt-4 font-sans text-lg font-semibold text-blanc">Aucune candidature pour le moment</h2>
               <p className="mt-2 text-blanc/65">Choisissez une formation pour démarrer votre inscription.</p>
@@ -84,7 +84,7 @@ export default async function StudentApplicationPage() {
           )
         ) : (
           ctx.applications.map((a) => (
-            <article key={a.id} className="space-y-5 rounded-3xl border border-line bg-gradient-card p-5 sm:p-7">
+            <article key={a.id} className="space-y-5 rounded-2xl border border-line bg-noir-card p-5 sm:p-7">
               <header className="flex flex-wrap items-baseline justify-between gap-2">
                 <h2 className="text-2xl tracking-wide">{a.formationName}</h2>
                 <p className="text-sm text-blanc/55">
@@ -110,7 +110,7 @@ export default async function StudentApplicationPage() {
         )}
 
         {settings.whatsappNumber && (
-          <aside className="flex flex-col gap-4 rounded-3xl border border-or/30 bg-or/5 p-6 sm:flex-row sm:items-center sm:justify-between">
+          <aside className="flex flex-col gap-4 rounded-2xl border border-or/30 bg-or/5 p-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h2 className="font-sans text-base font-semibold text-blanc">Une question sur votre dossier ?</h2>
               <p className="mt-1 text-blanc/70">L&apos;équipe des admissions vous répond sur WhatsApp.</p>

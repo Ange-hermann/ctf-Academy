@@ -11,7 +11,7 @@ const decisionLabel = { pending: "En attente", granted: "Accordée", refused: "R
 /** Une décision officielle : critères, signataire et lien vers le certificat PDF vérifiable. */
 export function ValidationCard({ v, timezone }: { v: Validation; timezone: string }) {
   return (
-    <li className="rounded-3xl border border-line bg-gradient-card p-5 sm:p-6">
+    <li className="rounded-2xl border border-line bg-noir-card p-5 sm:p-6">
       <div className="flex flex-wrap items-center gap-3">
         <span className="grid size-11 place-items-center rounded-2xl border border-or/30 bg-or/10 text-or-light">
           <Award aria-hidden className="size-5" />

@@ -41,7 +41,7 @@ export function CalendarMonth({ year, month, events, tz }: { year: number; month
   const [ny, nm] = month === 12 ? [year + 1, 1] : [year, month + 1];
 
   return (
-    <section aria-label={`Calendrier de ${monthLabel(year, month)}`} className="rounded-3xl border border-line bg-gradient-card p-4 sm:p-6">
+    <section aria-label={`Calendrier de ${monthLabel(year, month)}`} className="rounded-2xl border border-line bg-noir-card p-4 sm:p-6">
       <div className="flex items-center justify-between">
         <h2 className="text-2xl tracking-wide text-blanc capitalize">{monthLabel(year, month)}</h2>
         <div className="flex gap-1">

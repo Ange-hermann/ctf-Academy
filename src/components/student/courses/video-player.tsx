@@ -133,7 +133,7 @@ export function VideoPlayer({ src, title, captionsUrl, chapters, initialPosition
       tabIndex={0}
       onKeyDown={onKeyDown}
       aria-label={`Lecteur vidéo : ${title}. Espace pour lire ou mettre en pause, flèches pour avancer ou reculer.`}
-      className={cn("group/player relative overflow-hidden rounded-3xl border border-line bg-noir", fullscreen && "rounded-none border-0")}
+      className={cn("group/player relative overflow-hidden rounded-2xl border border-line bg-noir", fullscreen && "rounded-none border-0")}
     >
       <video
         ref={(el) => {
@@ -191,7 +191,7 @@ export function VideoPlayer({ src, title, captionsUrl, chapters, initialPosition
           aria-label="Lire la vidéo"
           className="absolute inset-0 grid place-items-center bg-noir/30 transition-opacity"
         >
-          <span className="grid size-18 place-items-center rounded-full bg-gradient-or text-noir shadow-gold-lg">
+          <span className="grid size-18 place-items-center rounded-full bg-gradient-or text-noir shadow-card">
             <Play className="ml-1 size-8 fill-current" />
           </span>
           {resumed && current > 1 && (

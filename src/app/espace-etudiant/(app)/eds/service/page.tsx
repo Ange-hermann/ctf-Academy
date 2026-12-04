@@ -35,7 +35,7 @@ export default async function EdsServicePage() {
           { label: "En attente de reconnaissance", value: fmtHours(pendingHours), icon: Clock3 },
           { label: "Total déclaré", value: fmtHours(service.totalHours), icon: HandHeart },
         ].map(({ label, value, icon: Icon }) => (
-          <div key={label} className="rounded-3xl border border-line bg-gradient-card p-5">
+          <div key={label} className="rounded-2xl border border-line bg-noir-card p-5">
             <div className="flex items-center gap-2 text-sm text-blanc/55">
               <Icon aria-hidden className="size-4 text-or" /> {label}
             </div>
@@ -55,7 +55,7 @@ export default async function EdsServicePage() {
       ) : (
         <ul className="mt-8 space-y-3">
           {service.items.map((r) => (
-            <li key={r.id} className="flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-gradient-card px-4 py-3.5">
+            <li key={r.id} className="flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-noir-card px-4 py-3.5">
               <span className="grid size-10 place-items-center rounded-xl border border-or/30 bg-or/10 text-or-light">
                 <HandHeart aria-hidden className="size-4.5" />
               </span>

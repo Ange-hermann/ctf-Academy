@@ -66,8 +66,8 @@ export default async function CompassPage() {
       />
 
       {/* La Vision */}
-      <section aria-labelledby="vision-title" className="rounded-3xl border border-or/25 bg-gradient-card px-6 py-10 shadow-gold sm:px-10">
-        <h2 id="vision-title" className="text-center font-sans text-sm font-semibold tracking-[0.22em] text-or-light uppercase">
+      <section aria-labelledby="vision-title" className="rounded-2xl border border-or/25 bg-noir-card px-6 py-10 shadow-card sm:px-10">
+        <h2 id="vision-title" className="text-center font-display text-base font-semibold text-blanc">
           La Vision — Centre de Transformation des Familles
         </h2>
         <div className="mt-6">
@@ -77,8 +77,8 @@ export default async function CompassPage() {
 
       {/* Boussole personnelle */}
       <div className="mt-8 grid items-start gap-6 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-        <section aria-labelledby="compass-title" className="flex flex-col items-center rounded-3xl border border-line bg-gradient-card p-6 sm:p-8">
-          <h2 id="compass-title" className="font-sans text-sm font-semibold tracking-[0.18em] text-or-light uppercase">
+        <section aria-labelledby="compass-title" className="flex flex-col items-center rounded-2xl border border-line bg-noir-card p-6 sm:p-8">
+          <h2 id="compass-title" className="font-display text-base font-semibold text-blanc">
             Votre progression par mot clé
           </h2>
           <div className="mt-6">
@@ -106,11 +106,11 @@ export default async function CompassPage() {
 
         {/* Les 5 mots clés */}
         <section aria-labelledby="kw-title" className="space-y-4">
-          <h2 id="kw-title" className="font-sans text-sm font-semibold tracking-[0.18em] text-or-light uppercase">
+          <h2 id="kw-title" className="font-display text-base font-semibold text-blanc">
             Les 5 mots clés
           </h2>
           {keyWords.map((k) => (
-            <article key={k.slug} style={tintStyle(k)} className="rounded-3xl border border-line bg-gradient-card p-5">
+            <article key={k.slug} style={tintStyle(k)} className="rounded-2xl border border-line bg-noir-card p-5">
               <div className="flex items-center gap-3">
                 <span className="grid size-11 shrink-0 place-items-center rounded-2xl border tint-border tint-text tint-glow">
                   <KeyWordIcon icon={k.icon} className="size-5" />
@@ -127,8 +127,8 @@ export default async function CompassPage() {
       </div>
 
       {/* Les 5 objectifs */}
-      <section aria-labelledby="obj-title" className="mt-8 rounded-3xl border border-line bg-gradient-card p-5 sm:p-8">
-        <h2 id="obj-title" className="font-sans text-sm font-semibold tracking-[0.18em] text-or-light uppercase">
+      <section aria-labelledby="obj-title" className="mt-8 rounded-2xl border border-line bg-noir-card p-5 sm:p-8">
+        <h2 id="obj-title" className="font-display text-base font-semibold text-blanc">
           Les 5 objectifs de l&rsquo;église
         </h2>
         <ol className="mt-5 space-y-4">

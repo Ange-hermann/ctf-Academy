@@ -38,8 +38,8 @@ export function ModuleCard({ module }: { module: ModuleSummary }) {
   const body = (
     <article
       className={cn(
-        "group/card flex h-full flex-col overflow-hidden rounded-3xl border bg-gradient-card transition-[transform,box-shadow,border-color] duration-500 ease-out-expo",
-        locked ? "border-line opacity-70" : "border-line hover:-translate-y-1 hover:border-or/40 hover:shadow-gold-lg",
+        "group/card flex h-full flex-col overflow-hidden rounded-2xl border bg-noir-card transition-[transform,box-shadow,border-color] duration-500 ease-out-expo",
+        locked ? "border-line opacity-70" : "border-line hover:-translate-y-1 hover:border-or/40 hover:shadow-card",
       )}
     >
       <div className="relative">
@@ -92,7 +92,7 @@ export function ModuleCard({ module }: { module: ModuleSummary }) {
       {body}
     </div>
   ) : (
-    <Link href={moduleHref(module.slug)} className="block h-full rounded-3xl" aria-label={`${module.title} — ${moduleStatusLabels[module.status]}, ${module.percent} %`}>
+    <Link href={moduleHref(module.slug)} className="block h-full rounded-2xl" aria-label={`${module.title} — ${moduleStatusLabels[module.status]}, ${module.percent} %`}>
       {body}
     </Link>
   );

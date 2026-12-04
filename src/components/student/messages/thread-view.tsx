@@ -61,7 +61,7 @@ export function ThreadView({ thread, timezone }: { thread: ThreadDetail; timezon
   };
 
   return (
-    <section aria-labelledby="thread-subject" className="flex min-h-0 flex-col rounded-3xl border border-line bg-gradient-card">
+    <section aria-labelledby="thread-subject" className="flex min-h-0 flex-col rounded-2xl border border-line bg-noir-card">
       <header className="border-b border-line px-5 py-4">
         <h2 id="thread-subject" className="truncate font-semibold text-blanc">
           {thread.subject}
@@ -128,7 +128,7 @@ export function ThreadView({ thread, timezone }: { thread: ThreadDetail; timezon
           type="submit"
           disabled={pending || !body.trim()}
           aria-label="Envoyer"
-          className="grid size-11 shrink-0 place-items-center rounded-xl bg-gradient-or text-noir shadow-gold transition-[transform,box-shadow] hover:shadow-gold-lg active:scale-95 disabled:opacity-50"
+          className="grid size-11 shrink-0 place-items-center rounded-xl bg-gradient-or text-noir shadow-card transition-[transform,box-shadow] hover:shadow-card active:scale-95 disabled:opacity-50"
         >
           <SendHorizonal aria-hidden className="size-5" />
         </button>

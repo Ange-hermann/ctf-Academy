@@ -49,8 +49,8 @@ export default async function CoursesPage({ searchParams }: PageProps<"/espace-e
                 <span className="font-sans text-sm text-blanc/50">{level.status === "locked" ? "Verrouillé" : `${level.percent} %`}</span>
               </h2>
               <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                {mods.map((m, i) => (
-                  <li key={m.id} className="cascade" style={{ "--i": i } as React.CSSProperties}>
+                {mods.map((m) => (
+                  <li key={m.id}>
                     <ModuleCard module={m} />
                   </li>
                 ))}

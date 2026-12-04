@@ -25,7 +25,7 @@ function ChannelCard({ c, timezone }: { c: Channel; timezone: string }) {
   return (
     <Link
       href={c.href}
-      className="group flex flex-col rounded-3xl border border-line bg-gradient-card p-5 transition-colors hover:border-or/40 sm:p-6"
+      className="group flex flex-col rounded-2xl border border-line bg-noir-card p-5 transition-colors hover:border-or/40 sm:p-6"
     >
       <div className="flex items-center gap-3">
         <span className="grid size-11 place-items-center rounded-2xl border border-or/30 bg-or/10 text-or-light">
@@ -109,8 +109,8 @@ export default async function MessagesPage() {
 
       {/* Assistance */}
       <section aria-labelledby="help-title" className="mt-8 grid gap-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
-        <div className="rounded-3xl border border-line bg-gradient-card p-5 sm:p-6">
-          <h2 id="help-title" className="flex items-center gap-2 font-sans text-sm font-semibold tracking-[0.18em] text-or-light uppercase">
+        <div className="rounded-2xl border border-line bg-noir-card p-5 sm:p-6">
+          <h2 id="help-title" className="flex items-center gap-2 font-display text-base font-semibold text-blanc">
             <LifeBuoy aria-hidden className="size-4" /> Mes demandes d&rsquo;assistance
           </h2>
           {tickets.length === 0 ? (
@@ -138,9 +138,9 @@ export default async function MessagesPage() {
           <TicketForm />
         </div>
 
-        <div className="flex flex-col justify-between rounded-3xl border border-or/30 bg-gradient-card p-5 sm:p-6">
+        <div className="flex flex-col justify-between rounded-2xl border border-or/30 bg-noir-card p-5 sm:p-6">
           <div>
-            <h2 className="flex items-center gap-2 font-sans text-sm font-semibold tracking-[0.18em] text-or-light uppercase">
+            <h2 className="flex items-center gap-2 font-display text-base font-semibold text-blanc">
               <MessagesSquare aria-hidden className="size-4" /> Besoin d&rsquo;une réponse rapide ?
             </h2>
             <p className="mt-4 text-sm text-blanc/65">

@@ -84,14 +84,6 @@ export const formationNav: Record<FormationSlug, StudentNavItem[]> = {
   ],
 };
 
-/** Barre du bas (mobile) : 4 entrées + « Plus ». */
-export const bottomNav: StudentNavItem[] = [
-  { label: "Accueil", href: studentRoutes.dashboard, icon: "dashboard", description: "" },
-  { label: "Cours", href: studentRoutes.courses, icon: "courses", description: "" },
-  { label: "Évaluations", href: studentRoutes.assessments, icon: "assessments", description: "" },
-  { label: "Calendrier", href: studentRoutes.calendar, icon: "calendar", description: "" },
-];
-
 /** Préférence « barre latérale repliée » (lue côté serveur : aucun décalage de mise en page). */
 export const SIDEBAR_COOKIE = "ctf_sidebar";
 

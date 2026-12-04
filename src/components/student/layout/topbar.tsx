@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Bell, LogOut, MessageCircle, Search, Settings, UserRound } from "lucide-react";
+import { Bell, LogOut, Menu, MessageCircle, Search, Settings, UserRound } from "lucide-react";
 import { Emblem } from "@/components/brand/logo";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { NotificationBell } from "@/components/student/layout/notification-bell";
@@ -76,7 +76,7 @@ function UserMenu({ user }: { user: ShellUser }) {
         aria-expanded={open}
         aria-controls="user-menu"
         aria-label="Menu du compte"
-        className="grid size-11 place-items-center rounded-full transition-shadow hover:shadow-gold"
+        className="grid size-11 place-items-center rounded-full transition-colors hover:bg-or/10"
       >
         <Avatar user={user} />
       </button>
@@ -88,7 +88,7 @@ function UserMenu({ user }: { user: ShellUser }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.18 }}
-            className="absolute top-13 right-0 z-50 w-64 origin-top-right rounded-2xl border border-or/30 bg-noir-card/98 p-2 shadow-gold-lg"
+            className="absolute top-13 right-0 z-50 w-64 origin-top-right rounded-2xl border border-or/30 bg-noir-card/98 p-2 shadow-card"
           >
             <div className="border-b border-line px-3 pt-2 pb-3">
               <p className="truncate font-semibold text-blanc">
@@ -124,58 +124,54 @@ function BellLoader() {
   return <NotificationBell initial={data.notifications} />;
 }
 
-/** Barre supérieure : recherche globale (Ctrl/Cmd + K), messagerie, notifications temps réel, compte. */
-export function Topbar({ user, formationAcronym }: { user: ShellUser; formationAcronym: string }) {
+/** Barre supérieure — même format que l'administration : menu mobile, identité, recherche, notifications, compte. */
+export function Topbar({ user, formationAcronym, onMenu }: { user: ShellUser; formationAcronym: string; onMenu: () => void }) {
   const setPalette = useStudentUi((s) => s.setPalette);
   return (
-    <header className="sticky top-0 z-30 bg-noir/85 pt-[env(safe-area-inset-top)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] backdrop-blur-md">
-      {/* Ligne dorée lumineuse en bas de barre (signature du shell) */}
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-or-light/60 to-or-light/10 shadow-[0_0_12px_1px_rgb(229_193_88/0.35)]"
-      />
-      <div className="flex h-16 items-center gap-2 px-4 sm:px-6 lg:h-18 lg:px-10">
-        <Link
-          href={studentRoutes.dashboard}
-          aria-label="Tableau de bord"
-          className="flex items-center gap-2 rounded-xl [perspective:400px] lg:hidden"
-        >
-          <Emblem size={36} className="size-9 animate-coin-turn" />
-          <span className="rounded-full border border-or/30 px-2 py-0.5 text-[0.65rem] font-semibold tracking-[0.18em] text-or-light">
-            {formationAcronym}
-          </span>
-        </Link>
-        <button
-          type="button"
-          onClick={() => setPalette(true)}
-          className="ml-auto flex min-h-11 items-center gap-3 rounded-full border border-line bg-noir/40 px-3 text-sm text-blanc/55 transition-colors hover:border-or/40 hover:text-blanc lg:ml-0 lg:w-full lg:max-w-md lg:px-4"
-        >
-          <Search aria-hidden className="size-4.5 text-or" />
-          <span className="sr-only lg:not-sr-only">Rechercher un cours, une leçon, un message…</span>
-          <kbd className="ml-auto hidden rounded-md border border-line px-1.5 py-0.5 text-xs lg:block">Ctrl K</kbd>
-        </button>
-        <div className="flex items-center gap-1 lg:ml-auto">
-          <ThemeToggle className="rounded-full text-blanc/75 hover:text-or-light" iconClassName="size-5" />
-          <Link
-            href={studentRoutes.messages}
-            aria-label="Messages"
-            title="Messages"
-            className="hidden size-11 place-items-center rounded-full text-blanc/75 transition-colors hover:bg-or/10 hover:text-or-light sm:grid"
-          >
-            <MessageCircle aria-hidden className="size-5" />
-          </Link>
-          <Suspense
-            fallback={
-              <span className="grid size-11 place-items-center text-blanc/40">
-                <Bell aria-hidden className="size-5" />
-              </span>
-            }
-          >
-            <BellLoader />
-          </Suspense>
-          <UserMenu user={user} />
-        </div>
+    <header className="sticky top-0 z-30 flex h-[calc(4.5rem+env(safe-area-inset-top))] items-center gap-3 border-b border-line bg-noir/90 pt-[env(safe-area-inset-top)] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] backdrop-blur-md sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))]">
+      <button
+        type="button"
+        className="grid size-11 place-items-center rounded-xl border border-line text-or transition-colors hover:bg-or/10 lg:hidden"
+        onClick={onMenu}
+        aria-label="Ouvrir le menu"
+      >
+        <Menu aria-hidden className="size-5" />
+      </button>
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-sm font-semibold text-blanc">
+          {user.firstName} {user.lastName}
+        </p>
+        <p className="truncate text-xs text-or-light/80">Étudiant · {formationAcronym}</p>
       </div>
+      <button
+        type="button"
+        onClick={() => setPalette(true)}
+        className="flex min-h-11 items-center gap-3 rounded-xl border border-line px-3 text-sm text-blanc/55 transition-colors hover:border-or/40 hover:text-blanc lg:px-4"
+        aria-label="Rechercher un cours, une leçon, un message…"
+      >
+        <Search aria-hidden className="size-4.5 text-or" />
+        <span className="hidden lg:inline">Rechercher</span>
+        <kbd className="ml-auto hidden rounded-md border border-line px-1.5 py-0.5 text-xs lg:block">Ctrl K</kbd>
+      </button>
+      <Link
+        href={studentRoutes.messages}
+        aria-label="Messages"
+        title="Messages"
+        className="hidden size-11 place-items-center rounded-xl border border-line text-blanc/70 transition-colors hover:bg-or/10 hover:text-or-light sm:grid"
+      >
+        <MessageCircle aria-hidden className="size-5" />
+      </Link>
+      <Suspense
+        fallback={
+          <span className="grid size-11 place-items-center text-blanc/40">
+            <Bell aria-hidden className="size-5" />
+          </span>
+        }
+      >
+        <BellLoader />
+      </Suspense>
+      <ThemeToggle className="rounded-xl text-blanc/75 hover:text-or-light" iconClassName="size-5" />
+      <UserMenu user={user} />
     </header>
   );
 }

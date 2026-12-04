@@ -39,10 +39,10 @@ export function ResultView({
   const passed = graded && percent !== null && percent >= passScore;
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <section className="flex flex-col items-center gap-5 rounded-3xl border border-line bg-gradient-card p-6 text-center sm:flex-row sm:text-left">
+      <section className="flex flex-col items-center gap-5 rounded-2xl border border-line bg-noir-card p-6 text-center sm:flex-row sm:text-left">
         {graded && percent !== null ? (
           <ProgressRing value={percent} size={120} stroke={9}>
-            <span className={cn("font-display text-3xl tabular", passed ? "text-gradient-or" : "text-danger-light")}>{percent} %</span>
+            <span className={cn("font-display text-3xl tabular", passed ? "text-or-light" : "text-danger-light")}>{percent} %</span>
           </ProgressRing>
         ) : (
           <span className="grid size-24 place-items-center rounded-full border border-warning/30 bg-warning/10">
@@ -64,7 +64,7 @@ export function ResultView({
       </section>
 
       {submissionFile && (
-        <p className="rounded-2xl border border-line bg-gradient-card px-5 py-4 text-sm text-blanc/70">
+        <p className="rounded-2xl border border-line bg-noir-card px-5 py-4 text-sm text-blanc/70">
           Fichier déposé : <span className="font-medium text-blanc">{submissionFile}</span>
         </p>
       )}
@@ -74,7 +74,7 @@ export function ResultView({
           const v = verdict(item.isCorrect);
           const Icon = v.icon;
           return (
-            <li key={item.question.id} className={cn("rounded-3xl border bg-gradient-card p-5 sm:p-6", v.border)}>
+            <li key={item.question.id} className={cn("rounded-2xl border bg-noir-card p-5 sm:p-6", v.border)}>
               <div className="flex items-start gap-3">
                 <Icon aria-hidden className={cn("mt-0.5 size-5 shrink-0", v.className)} />
                 <div className="min-w-0 flex-1">

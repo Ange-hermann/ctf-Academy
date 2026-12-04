@@ -15,9 +15,9 @@ export function JourneyStrip({
   href: string;
 }) {
   return (
-    <section aria-labelledby="journey-title" className="h-full rounded-3xl border border-line bg-gradient-card p-6">
+    <section aria-labelledby="journey-title" className="h-full rounded-2xl border border-or/25 bg-noir-card p-5 shadow-card">
       <div className="flex items-center justify-between">
-        <h2 id="journey-title" className="font-sans text-sm font-semibold tracking-[0.2em] text-or-light uppercase">
+        <h2 id="journey-title" className="font-display text-base font-semibold text-blanc">
           {title}
         </h2>
         <Link
@@ -40,7 +40,7 @@ export function JourneyStrip({
               <span
                 className={cn(
                   "relative z-10 grid size-12 place-items-center rounded-full border font-display text-lg",
-                  done && "border-or bg-gradient-or text-noir shadow-gold",
+                  done && "border-or bg-gradient-or text-noir shadow-card",
                   current && "animate-halo border-or-light bg-noir-soft text-or-light",
                   !done && !current && "border-or/20 bg-noir-soft text-blanc/40",
                 )}

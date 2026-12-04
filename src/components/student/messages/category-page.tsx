@@ -47,10 +47,10 @@ export async function ThreadCategoryPage({
         {/* Liste des fils — cachée sur mobile quand un fil est ouvert */}
         <section
           aria-labelledby="threads-title"
-          className={cn("rounded-3xl border border-line bg-gradient-card p-4 sm:p-5", thread && "hidden xl:block")}
+          className={cn("rounded-2xl border border-line bg-noir-card p-4 sm:p-5", thread && "hidden xl:block")}
         >
           <div className="flex items-center justify-between px-1">
-            <h2 id="threads-title" className="font-sans text-sm font-semibold tracking-[0.18em] text-or-light uppercase">
+            <h2 id="threads-title" className="font-display text-base font-semibold text-blanc">
               Discussions
             </h2>
             <span className="text-xs text-blanc/45 tabular">{threads.length}</span>

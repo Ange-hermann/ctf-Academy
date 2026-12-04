@@ -15,7 +15,7 @@ export function LiveSessionCard({ live, tz }: { live: LiveItem; tz: string }) {
   return (
     <div className="rounded-2xl border border-or/30 bg-or/5 p-4 sm:p-5">
       <div className="flex items-start gap-3">
-        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-gradient-or text-noir shadow-gold">
+        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-gradient-or text-noir shadow-card">
           <Video aria-hidden className="size-5" />
         </span>
         <div className="min-w-0 flex-1">

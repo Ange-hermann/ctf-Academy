@@ -55,9 +55,9 @@ export function Countdown({ startsAt, endsAt }: { startsAt: string; endsAt: stri
 /** « À venir » : 4 éléments maximum, triés par date (cours en direct, évaluations, échéances). */
 export function UpcomingList({ events, tz }: { events: StudentEvent[]; tz: string }) {
   return (
-    <section aria-labelledby="upcoming-title" className="h-full rounded-3xl border border-line bg-gradient-card p-6">
+    <section aria-labelledby="upcoming-title" className="h-full rounded-2xl border border-or/25 bg-noir-card p-5 shadow-card">
       <div className="flex items-center justify-between">
-        <h2 id="upcoming-title" className="font-sans text-sm font-semibold tracking-[0.2em] text-or-light uppercase">
+        <h2 id="upcoming-title" className="font-display text-base font-semibold text-blanc">
           À venir
         </h2>
         <Link
@@ -77,7 +77,7 @@ export function UpcomingList({ events, tz }: { events: StudentEvent[]; tz: strin
           {events.map((e) => {
             const Icon = eventIcons[e.kind];
             return (
-              <li key={e.id} className="rounded-2xl border border-line bg-noir/40 p-4">
+              <li key={e.id} className="rounded-xl border border-line bg-noir-soft p-4">
                 <div className="flex items-start gap-3">
                   <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-or/30 bg-or/10 text-or-light">
                     <Icon aria-hidden className="size-5" />

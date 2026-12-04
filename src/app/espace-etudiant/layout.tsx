@@ -16,7 +16,7 @@ export default function StudentRootLayout({ children }: LayoutProps<"/espace-etu
   if (!isStudentSpaceAvailable) {
     return (
       <main className="grid min-h-dvh place-items-center bg-aura px-5">
-        <div className="max-w-md rounded-3xl border border-line bg-gradient-card p-8 text-center">
+        <div className="max-w-md rounded-2xl border border-line bg-noir-card p-8 text-center">
           <Logo className="justify-center" />
           <Settings2 aria-hidden className="mx-auto mt-8 size-10 text-or" />
           <h1 className="mt-4 text-2xl tracking-wide">Espace étudiant indisponible</h1>

@@ -40,7 +40,7 @@ export default async function PaymentsPage() {
             tone: totals.late ? "text-danger-light" : "text-blanc",
           },
         ].map((c) => (
-          <article key={c.label} className="rounded-3xl border border-line bg-gradient-card p-5">
+          <article key={c.label} className="rounded-2xl border border-line bg-noir-card p-5">
             <c.icon aria-hidden className={cn("size-6", c.tone === "text-blanc" ? "text-or" : c.tone)} />
             <p className="mt-3 text-sm text-blanc/60">{c.label}</p>
             <p className={cn("mt-1 font-display text-2xl tabular", c.tone)}>{c.value}</p>
@@ -49,7 +49,7 @@ export default async function PaymentsPage() {
       </section>
 
       {/* Barre globale */}
-      <div className="mt-5 rounded-2xl border border-line bg-gradient-card p-4">
+      <div className="mt-5 rounded-2xl border border-line bg-noir-card p-4">
         <div className="flex items-center justify-between text-sm">
           <span className="text-blanc/60">Progression du règlement</span>
           <span className="font-semibold text-or-light tabular">{pct} %</span>
@@ -68,8 +68,8 @@ export default async function PaymentsPage() {
 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
         {/* Échéancier */}
-        <section aria-labelledby="schedule-title" className="rounded-3xl border border-line bg-gradient-card p-5 sm:p-6">
-          <h2 id="schedule-title" className="flex items-center gap-2 font-sans text-sm font-semibold tracking-[0.18em] text-or-light uppercase">
+        <section aria-labelledby="schedule-title" className="rounded-2xl border border-line bg-noir-card p-5 sm:p-6">
+          <h2 id="schedule-title" className="flex items-center gap-2 font-display text-base font-semibold text-blanc">
             <CalendarClock aria-hidden className="size-4" /> Échéancier
           </h2>
           {schedules.length === 0 ? (
@@ -104,8 +104,8 @@ export default async function PaymentsPage() {
         </section>
 
         {/* Historique */}
-        <section aria-labelledby="history-title" className="rounded-3xl border border-line bg-gradient-card p-5 sm:p-6">
-          <h2 id="history-title" className="flex items-center gap-2 font-sans text-sm font-semibold tracking-[0.18em] text-or-light uppercase">
+        <section aria-labelledby="history-title" className="rounded-2xl border border-line bg-noir-card p-5 sm:p-6">
+          <h2 id="history-title" className="flex items-center gap-2 font-display text-base font-semibold text-blanc">
             <CreditCard aria-hidden className="size-4" /> Historique des versements
           </h2>
           {payments.length === 0 ? (

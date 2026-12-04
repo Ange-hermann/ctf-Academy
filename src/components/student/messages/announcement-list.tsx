@@ -28,7 +28,7 @@ export function AnnouncementList({ items, timezone }: { items: AnnouncementItem[
         const open = openId === a.id;
         const read = readIds.has(a.id);
         return (
-          <li key={a.id} className="overflow-hidden rounded-2xl border border-line bg-gradient-card">
+          <li key={a.id} className="overflow-hidden rounded-2xl border border-line bg-noir-card">
             <button
               type="button"
               onClick={() => toggle(a)}

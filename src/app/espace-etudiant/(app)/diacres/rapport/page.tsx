@@ -56,7 +56,7 @@ export default async function DiacresRapportPage() {
           ) : (
         <ol className="mt-6 space-y-4">
           {stage.reports.map((r) => (
-            <li key={r.id} className="rounded-3xl border border-line bg-gradient-card p-5 sm:p-6">
+            <li key={r.id} className="rounded-2xl border border-line bg-noir-card p-5 sm:p-6">
               <div className="flex flex-wrap items-center gap-3">
                 <span className="grid size-11 place-items-center rounded-2xl border border-or/30 bg-or/10 text-or-light">
                   <FileText aria-hidden className="size-5" />
