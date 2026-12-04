@@ -995,7 +995,7 @@ const uploadRequestSchema = z.object({
 /** URL signée de dépôt d'un média de cours (audio, vidéo, PDF, document) — limitée aux modules de la classe. */
 export async function requestCourseUploadAction(input: unknown): Promise<ActionResult<{ url: string; path: string }>> {
   const parsed = uploadRequestSchema.safeParse(input);
-  if (!parsed.success) return { ok: false, error: "Requête invalide." };
+  if (!parsed.success) return { ok: false, error: "Requête invalide : module ou fichier incorrect." };
   const g = await guard(KINDS_ROLES, CLASS_PATH);
   if (!g.ok) return { ok: false, error: g.error };
   const { ctx, db } = g;

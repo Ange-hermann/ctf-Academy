@@ -656,6 +656,7 @@ export function LessonForm({ modules }: { modules: { id: string; title: string; 
               </option>
             ))}
           </select>
+          {!modules.length && <p className="mt-1 text-xs text-blanc/50">Aucun module dans votre classe — créez-en un dans « Pédagogie ».</p>}
         </label>
         <label className="block">
           <span className={fieldLabel}>Format</span>
@@ -771,6 +772,7 @@ export function ResourceForm({ modules }: { modules: { id: string; title: string
             </option>
           ))}
         </select>
+        {!modules.length && <p className="mt-1 text-xs text-blanc/50">Aucun module dans votre classe — créez-en un dans « Pédagogie ».</p>}
       </label>
       <label className="block">
         <span className={fieldLabel}>Titre de la ressource</span>

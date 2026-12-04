@@ -72,6 +72,7 @@ export function CourseFileField({
   const upload = (file: File) => {
     setError(null);
     onChange(null);
+    if (!moduleId) return setError("Choisissez un module avant de déposer un fichier (créez-en un dans « Pédagogie » si la liste est vide).");
     setProgress(0);
     const mime = file.type || mimeFromName(file.name);
     void (async () => {
@@ -161,7 +162,7 @@ export function CourseFileField({
             <>
               <UploadCloud aria-hidden className="size-7 text-or" />
               <span className="text-sm font-medium text-blanc">Déposez un fichier ou cliquez pour choisir</span>
-              <span className="text-xs text-blanc/50">{hint} · stockage privé</span>
+              <span className="text-xs text-blanc/50">{moduleId ? `${hint} · stockage privé` : "Choisissez un module pour activer le dépôt"}</span>
             </>
           )}
         </button>
